@@ -32,11 +32,14 @@ public class SecurityConfig {
     }
 
     @Bean
+    // BCrypt pour le hachage des mots de passe stockés en base.
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
     @Bean
+    // Chaîne de filtres stateless : JWT vérifié par JwtAuthenticationFilter, réponses 401/403 au format JSON.
+    // Règles : endpoints d'authentification publics, création/liste/suppression des comptes réservées à ADMIN.
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)

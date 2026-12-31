@@ -16,6 +16,7 @@ public class OpenApiConfig {
     public static final String BEARER_SCHEME = "bearerAuth";
 
     @Bean
+    // Déclare le schéma de sécurité bearerAuth (JWT) pour que le bouton Authorize de Swagger UI ajoute le jeton à chaque requête.
     public OpenAPI campusflowOpenApi(@Value("${spring.application.name:campusflow-service}") String applicationName) {
         return new OpenAPI()
                 .info(new Info()

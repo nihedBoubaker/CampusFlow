@@ -37,8 +37,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     }
 
     @Override
+    // Filtre exécuté une fois par requête : lit l'en-tête Authorization, vérifie le jeton et alimente le SecurityContext.
+    // Aucune session n'est créée (API sans état) ; un jeton invalide laisse la requête anonyme.
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
+        // Seul un en-tête commençant par "Bearer " est traité ; l'autorité ROLE_<rôle> est celle attendue par SecurityConfig.
         String header = request.getHeader(HttpHeaders.AUTHORIZATION);
         if (header != null && header.startsWith(BEARER_PREFIX)) {
             String token = header.substring(BEARER_PREFIX.length());

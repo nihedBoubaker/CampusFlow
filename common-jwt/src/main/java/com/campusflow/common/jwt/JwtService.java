@@ -25,6 +25,8 @@ public class JwtService {
     private final SecretKey key;
     private final long expirationMs;
 
+    // Récupère le secret partagé et la durée de validité depuis campusflow.security.jwt, puis construit la clé HMAC.
+    // La vérification de taille (>= 32 octets) échoue au démarrage si le secret est trop faible.
     public JwtService(JwtProperties properties) {
         String secret = properties.getSecret();
         if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 32) {
@@ -34,6 +36,8 @@ public class JwtService {
         this.expirationMs = properties.getExpirationMs();
     }
 
+    // Construit le JWT signé : email en sujet (sub), puis uid, role et éventuellement sid (étudiant) ou pid (professeur).
+    // Les claims sid/pid sont relus par les contrôles de propriété des services métier.
     public String generateToken(AuthenticatedUser user) {
         Date now = new Date();
         JwtBuilder builder = Jwts.builder()
@@ -52,6 +56,8 @@ public class JwtService {
         return builder.compact();
     }
 
+    // Vérifie la signature et la date d'expiration, puis reconstruit l'utilisateur authentifié à partir des claims.
+    // Une JwtException est levée si le jeton est malformé, expiré ou signé avec une autre clé.
     public AuthenticatedUser parseToken(String token) {
         Claims claims = Jwts.parser()
                 .verifyWith(key)
@@ -67,6 +73,7 @@ public class JwtService {
         );
     }
 
+    // Variante booléenne utilisée par /api/auth/validate : aucune exception n'est propagée.
     public boolean validateToken(String token) {
         try {
             parseToken(token);
@@ -80,6 +87,7 @@ public class JwtService {
         return expirationMs;
     }
 
+    // jjwt peut désérialiser les identifiants numériques en Integer ou en String selon leur taille.
     private Long toLong(Object value) {
         if (value == null) {
             return null;

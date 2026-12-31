@@ -36,6 +36,7 @@ public class AuthService {
     private final JwtService jwtService;
 
     @Transactional
+    // Inscription publique : seuls STUDENT et PROFESSOR sont autorisés (ADMIN refusé en 403).
     public UserResponse register(RegisterRequest request) {
         Role role = request.role() == null ? Role.STUDENT : request.role();
         if (role == Role.ADMIN) {
@@ -52,6 +53,7 @@ public class AuthService {
     }
 
     @Transactional(readOnly = true)
+    // Vérifie l'email, le mot de passe BCrypt puis l'état du compte avant d'émettre le JWT.
     public AuthResponse login(LoginRequest request) {
         User user = userRepository.findByEmailIgnoreCase(normalizeEmail(request.email()))
                 .orElseThrow(() -> new UnauthorizedException("Invalid email or password"));
@@ -63,11 +65,13 @@ public class AuthService {
         }
         AuthenticatedUser principal = new AuthenticatedUser(user.getId(), user.getEmail(), user.getRole().name(),
                 user.getStudentId(), user.getProfessorId());
+        // Le jeton porte l'identité (uid, rôle, sid/pid) et expire après expiration-ms (24 h par défaut).
         String token = jwtService.generateToken(principal);
         return new AuthResponse(token, "Bearer", jwtService.getExpirationMs(), user.getId(), user.getEmail(),
                 user.getRole(), user.getFirstName(), user.getLastName(), user.getStudentId(), user.getProfessorId());
     }
 
+    // Vérifie un jeton à la demande sans lever d'erreur : la réponse indique simplement s'il est valide.
     public TokenValidationResponse validateToken(String token) {
         try {
             AuthenticatedUser user = jwtService.parseToken(token);
@@ -100,6 +104,7 @@ public class AuthService {
     }
 
     @Transactional
+    // Un utilisateur ne modifie que son compte ; seul un ADMIN peut modifier celui d'un autre ou changer le statut enabled.
     public UserResponse updateUser(Long id, UserUpdateRequest request) {
         AuthenticatedUser current = SecurityUtils.getCurrentUser();
         if (!current.isAdmin() && !current.userId().equals(id)) {
@@ -129,6 +134,7 @@ public class AuthService {
         userRepository.delete(findUser(id));
     }
 
+    // Création commune (inscription publique et création ADMIN) : email normalisé, unicité, cohérence rôle/profil, mot de passe haché.
     private UserResponse createAccount(String rawEmail, String rawPassword, String firstName, String lastName,
                                        Role role, Long studentId, Long professorId) {
         String email = normalizeEmail(rawEmail);
@@ -149,6 +155,7 @@ public class AuthService {
         return UserMapper.toResponse(userRepository.save(user));
     }
 
+    // Cohérence rôle/profil : STUDENT exige studentId, PROFESSOR exige professorId, ADMIN n'en accepte aucun.
     private void validateRoleLinkage(Role role, Long studentId, Long professorId) {
         switch (role) {
             case STUDENT -> {

@@ -65,6 +65,7 @@ public class ReportService {
         this.objectMapper = objectMapper;
     }
 
+    // Agrège en temps réel la synthèse, les étudiants à risque et les statistiques par groupe et par matière via OpenFeign.
     public ReportSummaryResponse getSummary(LocalDate from, LocalDate to) {
         validateRange(from, to);
         StatsQuery query = new StatsQuery(from, to);
@@ -100,6 +101,7 @@ public class ReportService {
                 student.firstName(), student.lastName(), student.email(), student.groupId(), stats, attendances);
     }
 
+    // Combine les données de trois services : groupe (academic), membres (student), statistiques (attendance).
     public GroupDetailReportResponse getGroupReport(Long groupId, LocalDate from, LocalDate to) {
         validateRange(from, to);
         StatsQuery query = new StatsQuery(from, to);
@@ -139,6 +141,7 @@ public class ReportService {
         return new SubjectRankingResponse(Instant.now(), from, to, limit, ranking);
     }
 
+    // Génère la synthèse sur [from, to], la sérialise en JSON et la persiste dans report_history.
     public PeriodReportResponse generatePeriodReport(LocalDate from, LocalDate to) {
         if (from == null || to == null) {
             throw new BadRequestException("Both 'from' and 'to' dates are required for a period report");
@@ -184,6 +187,7 @@ public class ReportService {
                 record.getToDate(), record.getTargetId(), record.getGeneratedBy(), record.getGeneratedAt(), content);
     }
 
+    // Complète les statistiques de présence par matière avec le code et le libellé fournis par academic-service.
     private List<SubjectReportResponse> buildSubjectReports(StatsQuery query) {
         return attendanceClient.getStatsBySubject(query).stream()
                 .sorted(Comparator.comparing(RemoteSubjectStats::subjectId))
@@ -221,6 +225,7 @@ public class ReportService {
         }
     }
 
+    // Enrichissements tolérants aux pannes : si un service distant ne répond pas, le rapport reste généré sans ce champ.
     private RemoteStudentResponse safeStudent(Long studentId) {
         try {
             return studentClient.getStudent(studentId);

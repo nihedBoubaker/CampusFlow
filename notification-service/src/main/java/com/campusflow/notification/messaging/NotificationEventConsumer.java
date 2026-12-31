@@ -24,6 +24,7 @@ public class NotificationEventConsumer {
     private final NotificationEventService notificationEventService;
 
     @RabbitListener(queues = EventTopology.NOTIFICATION_ATTENDANCE_QUEUE)
+    // Listener de notification.attendance.queue : chaque événement JSON est converti puis traité de façon idempotente.
     public void onAttendanceCreated(AttendanceCreatedEvent event) {
         log.info("Received AttendanceCreatedEvent {} (attendance {}, student {}, status {})",
                 event.eventId(), event.attendanceId(), event.studentId(), event.status());
@@ -31,6 +32,7 @@ public class NotificationEventConsumer {
     }
 
     @RabbitListener(queues = EventTopology.NOTIFICATION_ATTENDANCE_STATUS_QUEUE)
+    // Listener notification.attendance-status.queue : seules les transitions vers ABSENT créent des notifications.
     public void onAttendanceStatusChanged(AttendanceStatusChangedEvent event) {
         log.info("Received AttendanceStatusChangedEvent {} (attendance {}, {} -> {})",
                 event.eventId(), event.attendanceId(), event.previousStatus(), event.newStatus());
@@ -38,6 +40,7 @@ public class NotificationEventConsumer {
     }
 
     @RabbitListener(queues = EventTopology.NOTIFICATION_JUSTIFICATION_QUEUE)
+    // Listener notification.justification.queue : crée une notification d'approbation ou de rejet pour l'étudiant.
     public void onJustificationDecided(JustificationDecidedEvent event) {
         log.info("Received JustificationDecidedEvent {} (justification {}, decision {})",
                 event.eventId(), event.justificationId(), event.decision());

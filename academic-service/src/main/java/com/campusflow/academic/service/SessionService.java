@@ -35,6 +35,7 @@ public class SessionService {
     private final ProfessorClient professorClient;
 
     @Transactional
+    // Vérifie la matière, le groupe, que le professeur enseigne la matière (professor-service) puis les conflits d'emploi du temps.
     public SessionResponse create(SessionRequest request) {
         Subject subject = getSubject(request.subjectId());
         Group group = getGroup(request.groupId());
@@ -92,6 +93,7 @@ public class SessionService {
     }
 
     @Transactional(readOnly = true)
+    // Regroupe les séances par jour dans un TreeMap pour obtenir un ordre chronologique.
     public TimetableResponse timetable(Long groupId, Long professorId, LocalDate from, LocalDate to) {
         if (groupId == null && professorId == null) {
             throw new BadRequestException("At least one of groupId or professorId is required for a timetable");
@@ -147,6 +149,7 @@ public class SessionService {
         }
     }
 
+    // Appel OpenFeign à professor-service : le professeur doit exister et figurer dans subject.professorIds.
     private void verifyProfessorTeachesSubject(Long professorId, Subject subject) {
         RemoteProfessorResponse professor = professorClient.getProfessor(professorId);
         if (professor == null || professor.id() == null) {
@@ -158,6 +161,7 @@ public class SessionService {
         }
     }
 
+    // Détecte les chevauchements horaires pour le professeur, le groupe puis la salle (excludeId permet de modifier une séance existante).
     private void checkConflicts(SessionRequest request, Long excludeId) {
         List<CourseSession> professorConflicts = courseSessionRepository.findProfessorConflicts(
                 request.professorId(), request.date(), request.startTime(), request.endTime(), excludeId);

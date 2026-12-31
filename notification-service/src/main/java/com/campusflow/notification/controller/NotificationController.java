@@ -26,6 +26,7 @@ import java.util.List;
 @RequestMapping("/api/notifications")
 @RequiredArgsConstructor
 @Tag(name = "Notifications", description = "Persistent notifications stored in database for students and administrators")
+// Endpoints REST des notifications persistées : création manuelle, lecture, marquage lu et compteur de non-lues.
 public class NotificationController {
 
     private final NotificationService notificationService;

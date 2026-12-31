@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
+// Client OpenFeign vers student-service : enrichit les rapports avec l'identité des étudiants et la composition des groupes.
 @FeignClient(name = "student-service", path = "/api/students")
 public interface StudentClient {
 

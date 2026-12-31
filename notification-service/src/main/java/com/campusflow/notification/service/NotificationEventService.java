@@ -34,6 +34,7 @@ public class NotificationEventService {
     }
 
     @Transactional
+    // Seules les absences (ABSENT) déclenchent une notification ; les autres statuts sont ignorés.
     public void handleAttendanceCreated(AttendanceCreatedEvent event) {
         if (!"ABSENT".equalsIgnoreCase(event.status())) {
             log.info("Ignoring attendance.created event {}: status {} does not produce a notification",
@@ -45,6 +46,7 @@ public class NotificationEventService {
     }
 
     @Transactional
+    // Réagit uniquement quand le statut passe à ABSENT (ex. LATE -> ABSENT).
     public void handleAttendanceStatusChanged(AttendanceStatusChangedEvent event) {
         boolean becameAbsent = "ABSENT".equalsIgnoreCase(event.newStatus())
                 && !"ABSENT".equalsIgnoreCase(event.previousStatus());
@@ -58,6 +60,7 @@ public class NotificationEventService {
     }
 
     @Transactional
+    // Consomme la décision du justificatif : APPROVED ou REJECTED, avec le motif de rejet le cas échéant.
     public void handleJustificationDecided(JustificationDecidedEvent event) {
         if (notificationRepository.existsByEventId(event.eventId())) {
             log.info("Duplicate justification.decided event {} ignored (justification {})",
@@ -81,6 +84,7 @@ public class NotificationEventService {
         persist(RecipientRole.STUDENT, event.studentId(), null, type, title, message, event.eventId());
     }
 
+    // Notifie toujours l'étudiant ; si atRisk est vrai, alerte aussi les administrateurs. Les clés d'idempotence sont suffixées :STUDENT et :ADMIN.
     private void createAbsenceNotifications(String baseEventId, Long studentId, String studentName, String sessionTitle,
                                             LocalDate sessionDate, boolean atRisk, double absenceRate, double thresholdPercent) {
         String studentEventId = baseEventId + ":STUDENT";
@@ -108,6 +112,7 @@ public class NotificationEventService {
                 adminEventId);
     }
 
+    // Enregistre la notification en base avec l'eventId source (contrainte unique) pour garantir l'idempotence.
     private void persist(RecipientRole role, Long studentId, Long userId, NotificationType type,
                          String title, String message, String eventId) {
         Notification notification = notificationRepository.save(Notification.builder()

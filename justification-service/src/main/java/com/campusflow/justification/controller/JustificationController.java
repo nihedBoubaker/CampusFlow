@@ -34,6 +34,7 @@ import java.util.List;
 @RequestMapping("/api/justifications")
 @RequiredArgsConstructor
 @Tag(name = "Justifications", description = "Absence justifications: upload (PDF/PNG/JPEG), administrative decision, history, file download")
+// Endpoints REST des justificatifs : dépôt multipart, décision administrative, historique et téléchargement.
 public class JustificationController {
 
     private final JustificationService justificationService;
@@ -86,6 +87,7 @@ public class JustificationController {
     @PutMapping("/{id}/approve")
     @Operation(summary = "Approve a pending justification (ADMIN)",
             description = "Calls attendance-service to mark the absence as EXCUSED, records the decision in the history and sends a JUSTIFICATION_APPROVED notification to the student.")
+    // Approbation d'un justificatif en attente : délègue au service l'excuse de l'absence puis la publication de la décision.
     public JustificationResponse approve(@PathVariable Long id) {
         return justificationService.approve(id);
     }
@@ -93,6 +95,7 @@ public class JustificationController {
     @PutMapping("/{id}/reject")
     @Operation(summary = "Reject a pending justification (ADMIN)",
             description = "The rejection reason is mandatory. Records the decision in the history and sends a JUSTIFICATION_REJECTED notification containing the reason to the student.")
+    // Rejet d'un justificatif en attente : le motif est obligatoire et est transmis à l'étudiant dans la notification.
     public JustificationResponse reject(@PathVariable Long id, @Valid @RequestBody JustificationDecisionRequest request) {
         return justificationService.reject(id, request);
     }

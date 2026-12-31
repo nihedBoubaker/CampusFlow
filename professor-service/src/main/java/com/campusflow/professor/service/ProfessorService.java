@@ -26,6 +26,7 @@ public class ProfessorService {
     private final AcademicClient academicClient;
 
     @Transactional
+    // Unicité de l'email et du matricule ; le département est fourni par identifiant.
     public ProfessorResponse create(ProfessorRequest request) {
         String email = normalizeEmail(request.email());
         String employeeNumber = request.employeeNumber().trim().toUpperCase(Locale.ROOT);
@@ -96,6 +97,7 @@ public class ProfessorService {
     }
 
     @Transactional
+    // Vérifie chaque matière via academic-service avant de remplacer l'ensemble des matières du professeur.
     public ProfessorResponse assignSubjects(Long id, AssignSubjectsRequest request) {
         Professor professor = getProfessor(id);
         Set<Long> subjectIds = new LinkedHashSet<>(request.subjectIds());

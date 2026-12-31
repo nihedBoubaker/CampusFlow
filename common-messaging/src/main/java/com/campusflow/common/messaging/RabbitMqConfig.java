@@ -31,6 +31,7 @@ import org.springframework.context.annotation.Configuration;
 public class RabbitMqConfig {
 
     @Bean
+    // Topic exchange principal : les événements sont routés vers les files selon leur routing key.
     public TopicExchange campusFlowEventsExchange() {
         return new TopicExchange(EventTopology.EVENTS_EXCHANGE, true, false);
     }
@@ -41,6 +42,7 @@ public class RabbitMqConfig {
     }
 
     @Bean
+    // Files durables du consommateur : chacune est configurée avec sa file morte (dead-letter queue).
     public Queue notificationAttendanceQueue() {
         return durableQueueWithDlq(EventTopology.NOTIFICATION_ATTENDANCE_QUEUE, EventTopology.NOTIFICATION_ATTENDANCE_DLQ);
     }
@@ -56,6 +58,7 @@ public class RabbitMqConfig {
     }
 
     @Bean
+    // Files mortes sans consommateur : elles conservent les messages en échec pour analyse.
     public Queue notificationAttendanceDlq() {
         return QueueBuilder.durable(EventTopology.NOTIFICATION_ATTENDANCE_DLQ).build();
     }
@@ -71,6 +74,7 @@ public class RabbitMqConfig {
     }
 
     @Bean
+    // Liaisons entre le topic exchange et les files de notification (une clé de routage par type d'événement).
     public Binding notificationAttendanceBinding(@Qualifier("notificationAttendanceQueue") Queue queue,
                                                  @Qualifier("campusFlowEventsExchange") TopicExchange exchange) {
         return BindingBuilder.bind(queue).to(exchange).with(EventTopology.ATTENDANCE_CREATED_ROUTING_KEY);
@@ -89,6 +93,7 @@ public class RabbitMqConfig {
     }
 
     @Bean
+    // Les files mortes sont reliées à l'exchange DLX avec le nom de la file comme clé de routage.
     public Binding notificationAttendanceDlqBinding(@Qualifier("notificationAttendanceDlq") Queue queue,
                                                     @Qualifier("campusFlowDeadLetterExchange") TopicExchange exchange) {
         return BindingBuilder.bind(queue).to(exchange).with(EventTopology.NOTIFICATION_ATTENDANCE_DLQ);
@@ -112,6 +117,7 @@ public class RabbitMqConfig {
      * instantiated from an incoming message header.
      */
     @Bean
+    // Sérialisation JSON des événements ; le type cible est déduit du paramètre du @RabbitListener (sécurité).
     public MessageConverter campusFlowMessageConverter() {
         JacksonJsonMessageConverter converter = new JacksonJsonMessageConverter();
         converter.setTypePrecedence(JacksonJavaTypeMapper.TypePrecedence.INFERRED);
@@ -124,6 +130,7 @@ public class RabbitMqConfig {
      * returned as unroutable is logged with its event id for investigation.
      */
     @Bean
+    // Active les confirmations de publication et le retour des messages non routables, journalisés avec l'eventId.
     public RabbitTemplateCustomizer campusFlowRabbitTemplateCustomizer() {
         return template -> {
             template.setMandatory(true);
@@ -141,6 +148,7 @@ public class RabbitMqConfig {
         };
     }
 
+    // Fabrique une file durable dont les messages rejetés sont redirigés vers l'exchange DLX puis vers sa DLQ.
     private Queue durableQueueWithDlq(String queueName, String deadLetterRoutingKey) {
         return QueueBuilder.durable(queueName)
                 .deadLetterExchange(EventTopology.DEAD_LETTER_EXCHANGE)

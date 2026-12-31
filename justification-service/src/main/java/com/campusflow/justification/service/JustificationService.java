@@ -55,6 +55,7 @@ public class JustificationService {
     }
 
     @Transactional
+    // Dépôt d'un justificatif par un étudiant : fichier validé (PDF/PNG/JPEG, 5 Mo max), absence vérifiée via attendance-service.
     public JustificationResponse submit(Long attendanceId, String reason, MultipartFile file) {
         AuthenticatedUser current = SecurityUtils.getCurrentUser();
         if (!current.isStudent()) {
@@ -143,6 +144,7 @@ public class JustificationService {
     }
 
     @Transactional
+    // Approbation ADMIN : appelle attendance-service (PUT /excuse) puis passe le justificatif en APPROVED et publie l'événement de décision.
     public JustificationResponse approve(Long id) {
         AuthenticatedUser current = SecurityUtils.getCurrentUser();
         Justification justification = getJustification(id);
@@ -162,6 +164,7 @@ public class JustificationService {
     }
 
     @Transactional
+    // Rejet ADMIN motivé : aucun changement de statut côté attendance, événement de décision publié après commit.
     public JustificationResponse reject(Long id, JustificationDecisionRequest request) {
         AuthenticatedUser current = SecurityUtils.getCurrentUser();
         Justification justification = getJustification(id);
@@ -178,6 +181,7 @@ public class JustificationService {
         return JustificationMapper.toResponse(saved);
     }
 
+    // Contrôle taille, type MIME et contenu du fichier justificatif avant stockage.
     private void validateFile(MultipartFile file) {
         if (file == null || file.isEmpty()) {
             throw new BadRequestException("A justification file is required (PDF, PNG or JPEG)");
@@ -192,6 +196,7 @@ public class JustificationService {
         }
     }
 
+    // Nettoie le nom du fichier fourni par le client (suppression des chemins, longueur limitée à 255 caractères).
     private String resolveFileName(MultipartFile file) {
         String original = file.getOriginalFilename();
         if (original == null || original.isBlank()) {
@@ -221,6 +226,7 @@ public class JustificationService {
                 .build());
     }
 
+    // Événement JustificationDecidedEvent consommé par notification-service pour informer l'étudiant.
     private void publishDecision(Justification saved, JustificationDecision decision, String rejectionReason) {
         JustificationDecidedEvent event = new JustificationDecidedEvent(
                 UUID.randomUUID().toString(),
@@ -233,6 +239,7 @@ public class JustificationService {
         eventPublisher.publishAfterCommit(event);
     }
 
+    // Contrôle d'accès : un étudiant ne voit que ses justificatifs, les professeurs n'y ont pas accès.
     private Justification getReadableJustification(Long id) {
         Justification justification = getJustification(id);
         AuthenticatedUser current = SecurityUtils.getCurrentUser();

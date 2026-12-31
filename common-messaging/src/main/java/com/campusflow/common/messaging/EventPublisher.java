@@ -28,6 +28,7 @@ public class EventPublisher {
         this.rabbitTemplate = rabbitTemplate;
     }
 
+    // Si une transaction est active, l'envoi est différé au commit pour ne jamais publier un événement annulé.
     public void publishAfterCommit(DomainEvent event) {
         if (TransactionSynchronizationManager.isSynchronizationActive()) {
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
@@ -41,6 +42,7 @@ public class EventPublisher {
         }
     }
 
+    // Dépose l'événement sur le topic exchange avec son eventId comme identifiant de corrélation.
     void send(DomainEvent event) {
         CorrelationData correlationData = new CorrelationData(event.eventId());
         try {

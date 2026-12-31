@@ -107,6 +107,7 @@ public class NotificationService {
         return new UnreadCountResponse(0);
     }
 
+    // Détermine le périmètre visible selon le rôle : ADMIN (alertes ADMIN ou un étudiant donné), PROFESSOR (par userId), STUDENT (par studentId).
     private List<Notification> resolveScope(AuthenticatedUser current, Long requestedStudentId) {
         if (current.isAdmin()) {
             if (requestedStudentId != null) {
@@ -121,6 +122,7 @@ public class NotificationService {
         return notificationRepository.findByRecipientRoleAndStudentIdOrderByCreatedAtDescIdDesc(RecipientRole.STUDENT, studentId);
     }
 
+    // Contrôle de propriété : une notification n'est lisible que par son destinataire.
     private void assertReadable(Notification notification, AuthenticatedUser current) {
         if (current.isAdmin()) {
             if (notification.getRecipientRole() != RecipientRole.ADMIN) {

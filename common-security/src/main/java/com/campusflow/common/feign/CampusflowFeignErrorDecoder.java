@@ -22,6 +22,8 @@ public class CampusflowFeignErrorDecoder implements ErrorDecoder {
     }
 
     @Override
+    // Traduit le code HTTP renvoyé par un service distant en exception métier locale (Remote*Exception).
+    // GlobalExceptionHandler transforme ensuite ces exceptions en réponse ApiError cohérente pour le client.
     public Exception decode(String methodKey, Response response) {
         int status = response.status();
         String message = extractMessage(response, methodKey);
@@ -40,6 +42,7 @@ public class CampusflowFeignErrorDecoder implements ErrorDecoder {
         };
     }
 
+    // Récupère le champ "message" du corps JSON d'erreur distant, avec un repli si le corps est vide ou illisible.
     private String extractMessage(Response response, String methodKey) {
         String fallback = "Remote call '" + methodKey + "' failed with status " + response.status();
         if (response.body() == null) {

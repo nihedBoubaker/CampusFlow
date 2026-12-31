@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
+// Client OpenFeign vers attendance-service : lecture d'une présence et marquage EXCUSED lors de l'approbation.
 @FeignClient(name = "attendance-service", path = "/api")
 public interface AttendanceClient {
 

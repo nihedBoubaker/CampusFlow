@@ -46,6 +46,8 @@ public class JwtAuthenticationGatewayFilter implements GlobalFilter, Ordered {
     }
 
     @Override
+    // Première barrière de sécurité : laisse passer les requêtes publiques et OPTIONS, puis exige un jeton valide.
+    // En cas de succès, l'identité décodée est ajoutée en en-têtes X-User-* avant le routage vers le service cible.
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         ServerHttpRequest request = exchange.getRequest();
         String path = request.getURI().getPath();
@@ -60,6 +62,7 @@ public class JwtAuthenticationGatewayFilter implements GlobalFilter, Ordered {
         }
 
         try {
+            // Vérification locale du jeton avec le secret partagé (aucun appel à auth-service) ; une erreur donne un 401 JSON.
             AuthenticatedUser user = jwtService.parseToken(header.substring(7));
             ServerHttpRequest mutatedRequest = request.mutate()
                     .headers(headers -> {
@@ -74,10 +77,12 @@ public class JwtAuthenticationGatewayFilter implements GlobalFilter, Ordered {
         }
     }
 
+    // Chemins accessibles sans jeton : connexion, inscription, validation et sondes Actuator.
     private boolean isPublicPath(String path) {
         return PUBLIC_PATHS.stream().anyMatch(path::equals) || path.startsWith("/actuator");
     }
 
+    // Écrit un corps d'erreur JSON (statut, message, chemin) sur la réponse réactive en 401.
     private Mono<Void> unauthorized(ServerWebExchange exchange, String message) {
         ServerHttpResponse response = exchange.getResponse();
         response.setStatusCode(HttpStatus.UNAUTHORIZED);
@@ -96,6 +101,7 @@ public class JwtAuthenticationGatewayFilter implements GlobalFilter, Ordered {
 
     @Override
     public int getOrder() {
+        // Ordre négatif élevé : le filtre s'exécute avant les filtres de routage de la passerelle.
         return -100;
     }
 

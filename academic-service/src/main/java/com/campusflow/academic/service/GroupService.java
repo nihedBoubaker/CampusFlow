@@ -81,6 +81,7 @@ public class GroupService {
     }
 
     @Transactional
+    // Refuse la suppression si des séances sont planifiées ou si student-service signale des étudiants affectés.
     public void delete(Long id) {
         Group group = getGroup(id);
         if (courseSessionRepository.existsByGroupId(id)) {
@@ -94,6 +95,7 @@ public class GroupService {
     }
 
     @Transactional(readOnly = true)
+    // Enrichit le groupe avec ses étudiants obtenus par OpenFeign auprès de student-service.
     public GroupStudentsResponse getStudents(Long groupId) {
         Group group = getGroup(groupId);
         List<RemoteStudentResponse> students = studentClient.getStudentsByGroup(groupId);

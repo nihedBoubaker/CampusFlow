@@ -29,6 +29,8 @@ public class SecurityConfig {
     }
 
     @Bean
+    // API sans état : JWT vérifié localement, documentation et sondes laissées publiques.
+    // Toutes les routes /api/reports/** sont réservées au rôle ADMIN.
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)

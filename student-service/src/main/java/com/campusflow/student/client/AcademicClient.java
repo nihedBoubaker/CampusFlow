@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
+// Client OpenFeign vers academic-service : vérification d'un groupe et recherche des groupes d'une classe.
 @FeignClient(name = "academic-service", path = "/api")
 public interface AcademicClient {
 

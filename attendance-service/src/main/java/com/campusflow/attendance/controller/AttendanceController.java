@@ -35,6 +35,7 @@ import java.util.List;
 @RequestMapping("/api/attendance")
 @RequiredArgsConstructor
 @Tag(name = "Attendance", description = "Attendance records, statistics, absence threshold detection and justified absences")
+// Couche REST de la gestion des présences : saisie, consultation, statistiques et marquage EXCUSED.
 public class AttendanceController {
 
     private final AttendanceService attendanceService;
@@ -97,6 +98,7 @@ public class AttendanceController {
 
     @PutMapping("/{id}/excuse")
     @Operation(summary = "Mark an absence as justified / EXCUSED (ADMIN)", description = "Used by justification-service after approval of a justification. Idempotent.")
+    // Endpoint appelé par justification-service (rôle ADMIN) pour transformer une absence en EXCUSED.
     public AttendanceResponse excuse(@PathVariable Long id, @RequestBody(required = false) ExcuseRequest request) {
         return attendanceService.excuse(id, request);
     }

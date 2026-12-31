@@ -7,6 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @Getter
 @Setter
 @ConfigurationProperties(prefix = "campusflow.security.jwt")
+// Propriétés campusflow.security.jwt : secret de signature partagé et durée de vie du jeton (24 h par défaut).
 public class JwtProperties {
 
     private String secret;

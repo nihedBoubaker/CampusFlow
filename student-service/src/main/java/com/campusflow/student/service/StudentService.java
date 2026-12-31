@@ -29,6 +29,7 @@ public class StudentService {
     private final AcademicClient academicClient;
 
     @Transactional
+    // Unicité de l'email et du numéro étudiant, puis vérification du groupe via OpenFeign (academic-service).
     public StudentResponse create(StudentRequest request) {
         String email = normalizeEmail(request.email());
         String studentNumber = request.studentNumber().trim().toUpperCase(Locale.ROOT);
@@ -59,6 +60,7 @@ public class StudentService {
     }
 
     @Transactional(readOnly = true)
+    // Contrôle de propriété : un étudiant ne consulte que sa propre fiche (rôle et studentId issus du JWT).
     public StudentResponse findById(Long id) {
         AuthenticatedUser current = SecurityUtils.getCurrentUser();
         if (current.isStudent() && (current.studentId() == null || !current.studentId().equals(id))) {
@@ -68,6 +70,7 @@ public class StudentService {
     }
 
     @Transactional(readOnly = true)
+    // Si className est fourni, academic-service renvoie les groupes de la classe ; le filtrage par nom est fait en mémoire.
     public List<StudentResponse> search(String name, Long groupId, String className) {
         String normalizedName = (name == null || name.isBlank()) ? null : name.trim();
         List<Student> students;
@@ -115,6 +118,7 @@ public class StudentService {
     }
 
     @Transactional
+    // Affectation d'un étudiant à un groupe existant, vérifié par appel Feign à academic-service.
     public StudentResponse assignGroup(Long id, AssignGroupRequest request) {
         Student student = getStudent(id);
         verifyGroupExists(request.groupId());
@@ -138,6 +142,7 @@ public class StudentService {
                 .orElseThrow(() -> new ResourceNotFoundException("Student not found with id " + id));
     }
 
+    // Appel OpenFeign à academic-service : le jeton est propagé par FeignRequestInterceptor, un groupe absent lève 400.
     private void verifyGroupExists(Long groupId) {
         RemoteGroupResponse group = academicClient.getGroup(groupId);
         if (group == null || group.id() == null) {

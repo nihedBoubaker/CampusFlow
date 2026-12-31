@@ -30,6 +30,8 @@ public class SecurityConfig {
     }
 
     @Bean
+    // API sans état : JWT vérifié localement, documentation et sondes laissées publiques.
+    // Création manuelle ADMIN/PROFESSOR ; toute lecture exige un jeton et le service filtre selon le rôle (resolveScope/assertReadable).
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)

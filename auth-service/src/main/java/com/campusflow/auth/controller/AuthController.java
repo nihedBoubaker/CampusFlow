@@ -35,6 +35,7 @@ import java.util.List;
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
 @Tag(name = "Authentication & Users", description = "Registration, login, JWT validation and account management")
+// Couche REST de l'authentification : inscription, connexion, validation de jeton et gestion des comptes.
 public class AuthController {
 
     private final AuthService authService;
@@ -49,6 +50,7 @@ public class AuthController {
             @ApiResponse(responseCode = "403", description = "Public registration of an ADMIN account is forbidden"),
             @ApiResponse(responseCode = "409", description = "Email already used")
     })
+    // Endpoint public : crée un compte STUDENT ou PROFESSOR (jamais ADMIN).
     public UserResponse register(@Valid @RequestBody RegisterRequest request) {
         return authService.register(request);
     }
@@ -61,6 +63,7 @@ public class AuthController {
             @ApiResponse(responseCode = "401", description = "Invalid email or password"),
             @ApiResponse(responseCode = "403", description = "Account disabled")
     })
+    // Endpoint public : authentifie l'utilisateur et renvoie le JWT à utiliser dans Swagger ou les appels REST.
     public AuthResponse login(@Valid @RequestBody LoginRequest request) {
         return authService.login(request);
     }
@@ -82,6 +85,7 @@ public class AuthController {
     @PostMapping("/users")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Create an account (ADMIN)", description = "Creates an account with any role: ADMIN, PROFESSOR (requires professorId) or STUDENT (requires studentId).")
+    // Création réservée au rôle ADMIN (règle SecurityConfig) pour n'importe quel rôle.
     public UserResponse createUser(@Valid @RequestBody UserCreateRequest request) {
         return authService.createUser(request);
     }

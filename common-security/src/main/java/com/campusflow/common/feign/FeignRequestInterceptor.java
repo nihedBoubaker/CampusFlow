@@ -21,6 +21,8 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 public class FeignRequestInterceptor implements RequestInterceptor {
 
     @Override
+    // Récupère la requête HTTP entrante et recopie son en-tête Authorization dans l'appel Feign sortant.
+    // Le service appelé reçoit ainsi le jeton de l'utilisateur d'origine et applique les mêmes droits.
     public void apply(RequestTemplate template) {
         RequestAttributes attributes = RequestContextHolder.getRequestAttributes();
         if (attributes instanceof ServletRequestAttributes servletAttributes) {

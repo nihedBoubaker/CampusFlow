@@ -10,6 +10,8 @@ public final class SecurityUtils {
     private SecurityUtils() {
     }
 
+    // Retourne l'utilisateur extrait du JWT par JwtAuthenticationFilter, ou lève 401 si le contexte est vide.
+    // Point d'entrée des contrôles de propriété (étudiant, professeur) dans les services métier.
     public static AuthenticatedUser getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !(authentication.getPrincipal() instanceof AuthenticatedUser user)) {

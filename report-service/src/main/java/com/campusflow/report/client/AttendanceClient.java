@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
+// Client OpenFeign vers attendance-service : récupère synthèses, statistiques et historiques de présence.
 @FeignClient(name = "attendance-service", path = "/api/attendance")
 public interface AttendanceClient {
 

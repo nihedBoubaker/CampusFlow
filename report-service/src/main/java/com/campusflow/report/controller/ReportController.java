@@ -27,6 +27,7 @@ import java.util.List;
 @RequestMapping("/api/reports")
 @RequiredArgsConstructor
 @Tag(name = "Reports", description = "Attendance reports by student, group, subject and period (ADMIN only). Data is aggregated in real time from attendance-service, academic-service and student-service.")
+// Endpoints REST des rapports de présence (ADMIN uniquement) : synthèse, étudiant, groupe, matière, période et historique.
 public class ReportController {
 
     private final ReportService reportService;

@@ -24,6 +24,7 @@ import org.springframework.web.multipart.support.MissingServletRequestPartExcept
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+// Traduit toutes les exceptions (métier, validation, accès, Feign, base de données) en réponses ApiError JSON homogènes.
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -59,6 +60,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
+    // Regroupe les erreurs de validation Bean Validation par champ dans un même ApiError.
     public ResponseEntity<ApiError> handleValidation(MethodArgumentNotValidException ex, HttpServletRequest request) {
         Map<String, String> fieldErrors = new LinkedHashMap<>();
         for (FieldError error : ex.getBindingResult().getFieldErrors()) {
@@ -117,18 +119,21 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
+    // Violation de contrainte SQL (doublon, clé étrangère) : 409 sans exposer les détails techniques.
     public ResponseEntity<ApiError> handleDataIntegrity(DataIntegrityViolationException ex, HttpServletRequest request) {
         log.warn("Data integrity violation on {} {}: {}", request.getMethod(), request.getRequestURI(), ex.getMostSpecificCause().getMessage());
         return build(HttpStatus.CONFLICT, "Operation violates a database constraint (duplicate or referenced data)", request);
     }
 
     @ExceptionHandler(RetryableException.class)
+    // Service distant injoignable après les tentatives Feign : réponse 503 au lieu d'une erreur 500.
     public ResponseEntity<ApiError> handleFeignRetryable(RetryableException ex, HttpServletRequest request) {
         log.warn("Downstream service unavailable: {}", ex.getMessage());
         return build(HttpStatus.SERVICE_UNAVAILABLE, "A required downstream service is currently unavailable", request);
     }
 
     @ExceptionHandler(FeignException.class)
+    // Conserve le code HTTP significatif renvoyé par le service distant (401, 403, 404, 409, 400), sinon 503.
     public ResponseEntity<ApiError> handleFeign(FeignException ex, HttpServletRequest request) {
         log.warn("Downstream call failed: status={} message={}", ex.status(), ex.getMessage());
         if (ex.status() == 401) {

@@ -22,6 +22,7 @@ public record AttendanceStatusChangedEvent(
 ) implements DomainEvent {
 
     @Override
+    // Clé de routage vers notification.attendance-status.queue.
     public String routingKey() {
         return EventTopology.ATTENDANCE_STATUS_CHANGED_ROUTING_KEY;
     }

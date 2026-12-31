@@ -21,6 +21,7 @@ public class RestAccessDeniedHandler implements AccessDeniedHandler {
     }
 
     @Override
+    // Réponse JSON homogène (ApiError) renvoyée en 403 lorsqu'un rôle ou une règle d'accès refuse la requête.
     public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException)
             throws IOException {
         response.setStatus(HttpServletResponse.SC_FORBIDDEN);

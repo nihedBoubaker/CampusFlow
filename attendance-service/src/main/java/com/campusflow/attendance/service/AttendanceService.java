@@ -62,6 +62,7 @@ public class AttendanceService {
     }
 
     @Transactional
+    // Saisie d'une présence par le professeur titulaire : jeton vérifié, séance et étudiant contrôlés via Feign, doublon refusé.
     public AttendanceResponse create(AttendanceRequest request) {
         AuthenticatedUser current = SecurityUtils.getCurrentUser();
         if (!current.isProfessor()) {
@@ -111,6 +112,7 @@ public class AttendanceService {
     }
 
     @Transactional(readOnly = true)
+    // Contrôle de propriété : étudiant limité à ses présences, professeur à ses propres séances.
     public AttendanceResponse findById(Long id) {
         Attendance attendance = getAttendance(id);
         AuthenticatedUser current = SecurityUtils.getCurrentUser();
@@ -157,6 +159,7 @@ public class AttendanceService {
     }
 
     @Transactional
+    // Seul le professeur de la séance ou un ADMIN peut modifier un statut ; un étudiant est refusé.
     public AttendanceResponse update(Long id, AttendanceUpdateRequest request) {
         Attendance attendance = getAttendance(id);
         AuthenticatedUser current = SecurityUtils.getCurrentUser();
@@ -184,6 +187,7 @@ public class AttendanceService {
     }
 
     @Transactional
+    // Marque une absence comme justifiée (EXCUSED) ; opération idempotente appelée par justification-service lors de l'approbation.
     public AttendanceResponse excuse(Long id, ExcuseRequest request) {
         Attendance attendance = getAttendance(id);
         if (attendance.getStatus() == AttendanceStatus.EXCUSED) {
@@ -256,6 +260,7 @@ public class AttendanceService {
                 .toList();
     }
 
+    // Calcule les taux sur la période ; atRisk est vrai si le taux d'absence injustifiée dépasse le seuil configuré.
     private StudentStatsResponse computeStudentStats(Long studentId, List<Attendance> records) {
         Counts counts = Counts.of(records);
         // absenceRate only counts unjustified ABSENT records; EXCUSED absences are reported separately.
@@ -306,6 +311,7 @@ public class AttendanceService {
         }
     }
 
+    // Construit l'événement AttendanceCreatedEvent avec l'état statistique de l'étudiant et le publie après le commit.
     private void publishAttendanceCreated(Attendance saved, RemoteStudentResponse student, RemoteSessionResponse session) {
         StudentStatsResponse stats = computeStudentStats(student.id(), loadStudentRecords(student.id(), null, null));
         AttendanceCreatedEvent event = new AttendanceCreatedEvent(
@@ -326,6 +332,7 @@ public class AttendanceService {
         eventPublisher.publishAfterCommit(event);
     }
 
+    // Publie l'événement de changement de statut uniquement pour une transition vers ABSENT ; une erreur d'enrichissement n'interrompt pas la transaction.
     private void publishStatusChangedToAbsent(Attendance saved, AttendanceStatus previous) {
         try {
             RemoteStudentResponse student = studentClient.getStudent(saved.getStudentId());
@@ -365,8 +372,10 @@ public class AttendanceService {
         return (value == null || value.isBlank()) ? null : value.trim();
     }
 
+    // Agrégat des statuts sur une période et calcul arrondi des taux en pourcentage.
     private record Counts(int total, int present, int late, int absent, int excused) {
 
+        // Compte chaque statut puis fournit les taux (présence = PRESENT+LATE, absence = ABSENT, absences justifiées = EXCUSED).
         static Counts of(List<Attendance> records) {
             int present = 0;
             int late = 0;

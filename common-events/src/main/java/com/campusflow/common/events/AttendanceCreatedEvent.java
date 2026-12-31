@@ -23,6 +23,7 @@ public record AttendanceCreatedEvent(
 ) implements DomainEvent {
 
     @Override
+    // Clé de routage vers notification.attendance.queue.
     public String routingKey() {
         return EventTopology.ATTENDANCE_CREATED_ROUTING_KEY;
     }

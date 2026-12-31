@@ -15,6 +15,7 @@ public record JustificationDecidedEvent(
 ) implements DomainEvent {
 
     @Override
+    // Clé de routage vers notification.justification.queue.
     public String routingKey() {
         return EventTopology.JUSTIFICATION_DECIDED_ROUTING_KEY;
     }
