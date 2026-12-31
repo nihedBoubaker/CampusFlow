@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CampusFlow — Rapport de projet Spring Boot</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #dbe2ea; }
+  body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: #1e293b; font-size: 9.7pt; line-height: 1.42; }
+
+  /* ---------- pages ---------- */
+  .page { position: relative; width: 210mm; height: 297mm; background: #ffffff; overflow: hidden; break-after: page; }
+  .page:last-child { break-after: auto; }
+  #body-pages { break-before: page; }
+  .hdr { position: absolute; top: 8mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; align-items: baseline; font-size: 7.4pt; color: #64748b; padding-bottom: 1.6mm; border-bottom: 0.35mm solid #cbd5e1; letter-spacing: 0.15pt; }
+  .hdr b { color: #1e3a5f; font-weight: 600; }
+  .ftr { position: absolute; bottom: 8mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; align-items: baseline; font-size: 7.4pt; color: #64748b; padding-top: 1.6mm; border-top: 0.35mm solid #cbd5e1; }
+  .ftr .pnum { font-weight: 600; color: #1e3a5f; }
+  .content { position: absolute; top: 19mm; left: 18mm; width: 174mm; height: 261mm; overflow: hidden; }
+
+  @media screen {
+    body { padding: 10mm 0; }
+    .page { margin: 0 auto 8mm auto; box-shadow: 0 1mm 4mm rgba(15, 23, 42, 0.25); }
+  }
+  @media print {
+    html, body { background: #ffffff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  /* ---------- cover ---------- */
+  .cover { background: #ffffff; }
+  .cover .band { position: absolute; top: 0; left: 0; right: 0; height: 74mm; background: linear-gradient(135deg, #0f2a4a 0%, #1e3a5f 55%, #1d4ed8 100%); }
+  .cover .band-inner { position: absolute; top: 20mm; left: 20mm; right: 20mm; color: #ffffff; }
+  .cover .kicker { font-size: 8.6pt; letter-spacing: 2.4pt; text-transform: uppercase; color: #bfdbfe; font-weight: 600; }
+  .cover .brand { display: flex; align-items: center; gap: 5mm; margin-top: 8mm; }
+  .cover .logo { width: 17mm; height: 17mm; border-radius: 3.6mm; background: #ffffff; color: #1d4ed8; display: flex; align-items: center; justify-content: center; font-size: 17pt; font-weight: 800; letter-spacing: -0.5pt; }
+  .cover .brand h1 { font-size: 34pt; font-weight: 800; letter-spacing: -0.6pt; line-height: 1; }
+  .cover .brand p { font-size: 10.5pt; color: #dbeafe; margin-top: 1.6mm; max-width: 130mm; }
+  .cover .body { position: absolute; top: 88mm; left: 20mm; right: 20mm; }
+  .cover .subtitle { font-size: 15pt; font-weight: 600; color: #0f2a4a; line-height: 1.3; }
+  .cover .kind { margin-top: 3mm; font-size: 10.4pt; color: #334155; }
+  .cover .techline { margin-top: 2mm; font-size: 9pt; color: #64748b; }
+  .cover .fields { margin-top: 14mm; border-collapse: collapse; width: 100%; }
+  .cover .fields td { padding: 2.6mm 0; vertical-align: bottom; font-size: 10.4pt; }
+  .cover .fields td.lbl { width: 47mm; color: #334155; font-weight: 600; }
+  .cover .fields td.val { border-bottom: 0.4mm dotted #64748b; height: 9mm; }
+  .cover .fields td.fixed { border-bottom: 0.4mm solid #1e3a5f; font-weight: 700; color: #0f2a4a; height: 9mm; }
+  .cover .cover-foot { position: absolute; bottom: 22mm; left: 20mm; right: 20mm; font-size: 8.4pt; color: #64748b; border-top: 0.35mm solid #cbd5e1; padding-top: 3mm; display: flex; justify-content: space-between; }
+  .cover .cover-foot b { color: #1e3a5f; }
+
+  /* ---------- headings ---------- */
+  h1.chapter { font-size: 20pt; font-weight: 800; color: #0f2a4a; line-height: 1.15; letter-spacing: -0.3pt; padding-top: 2mm; padding-bottom: 3.4mm; margin-bottom: 3mm; border-bottom: 0.7mm solid #1d4ed8; }
+  h1.chapter .chnum { display: block; font-size: 9pt; letter-spacing: 2pt; text-transform: uppercase; color: #1d4ed8; font-weight: 700; margin-bottom: 1.6mm; }
+  h2 { font-size: 12.6pt; font-weight: 700; color: #0f2a4a; padding-top: 4.2mm; padding-bottom: 1.4mm; border-bottom: 0.3mm solid #cbd5e1; margin-bottom: 2.2mm; line-height: 1.2; }
+  h3 { font-size: 10.2pt; font-weight: 700; color: #1e3a5f; padding-top: 2.6mm; margin-bottom: 1.4mm; }
+  p { margin-bottom: 2.4mm; text-align: justify; }
+  p.lead { font-size: 10.2pt; color: #334155; }
+  strong { color: #0f2a4a; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.4pt; background: #eef2f7; color: #1e3a5f; padding: 0.2mm 1mm; border-radius: 0.8mm; }
+  ul, ol { margin-bottom: 2.6mm; padding-left: 5.6mm; }
+  li { margin-bottom: 0.9mm; text-align: justify; }
+  ol.bib li { text-align: left; }
+  li::marker { color: #1d4ed8; }
+  .secondary { color: #64748b; }
+
+  /* ---------- callouts & code ---------- */
+  .note { background: #eff6ff; border-left: 1.1mm solid #1d4ed8; padding: 2.4mm 3mm 1.4mm 3mm; margin-bottom: 3mm; font-size: 9.1pt; }
+  .note p:last-child { margin-bottom: 0; }
+  .note .nt { font-weight: 700; color: #1e3a5f; display: block; margin-bottom: 0.8mm; font-size: 8.8pt; text-transform: uppercase; letter-spacing: 0.6pt; }
+  .note.warn { background: #fff7ed; border-left-color: #c2410c; }
+  .note.ok { background: #f0fdf4; border-left-color: #15803d; }
+  pre.code { background: #0f172a; color: #e2e8f0; font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.5pt; line-height: 1.38; padding: 2.6mm 3mm; border-radius: 1.6mm; white-space: pre-wrap; word-break: break-word; margin-bottom: 3mm; }
+  pre.code .k { color: #93c5fd; }
+  .codecap { font-size: 7.8pt; color: #64748b; margin-bottom: 3mm; margin-top: -1.8mm; }
+
+  /* ---------- figures ---------- */
+  figure.figure { margin-bottom: 3.4mm; }
+  figure.figure img { display: block; width: 100%; height: auto; border: 0.3mm solid #cbd5e1; border-radius: 1.2mm; background: #ffffff; }
+  figure.figure img.shot { width: 140mm; margin: 0 auto; }
+  figure.figure img.shot.term { width: 174mm; }
+  figure.figure img.shot.w122 { width: 122mm; }
+  figure.figure img.diagram { width: 174mm; border: none; border-radius: 0; }
+  figcaption { font-size: 8.3pt; color: #475569; text-align: center; margin-top: 1.4mm; line-height: 1.35; }
+  figcaption .cap-num { font-weight: 700; color: #1e3a5f; }
+
+  /* ---------- tables ---------- */
+  .tblwrap { margin-bottom: 3.4mm; }
+  .tcap { font-size: 8.3pt; color: #475569; text-align: center; margin-bottom: 1.4mm; line-height: 1.35; }
+  .tcap .cap-num { font-weight: 700; color: #1e3a5f; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 8.1pt; line-height: 1.32; }
+  table.tbl th { background: #1e3a5f; color: #ffffff; text-align: left; padding: 1.5mm 1.9mm; font-weight: 600; border: 0.3mm solid #1e3a5f; overflow-wrap: break-word; }
+  table.tbl td { padding: 1.3mm 1.9mm; border: 0.3mm solid #cbd5e1; vertical-align: top; overflow-wrap: break-word; }
+  table.tbl.fixed { table-layout: fixed; }
+  table.tbl.fixed td, table.tbl.fixed th { overflow-wrap: anywhere; }
+  table.tbl tr:nth-child(even) td { background: #f6f8fb; }
+  table.tbl td.c, table.tbl th.c { text-align: center; }
+  table.tbl code { font-size: 7.6pt; background: transparent; padding: 0; }
+  table.tbl.small { font-size: 7.6pt; }
+  table.tbl.tight td { padding: 0.9mm 1.4mm; }
+  table.tbl.tight th { padding: 1.1mm 1.4mm; }
+
+  /* ---------- front matter ---------- */
+  .fm-title { font-size: 17pt; font-weight: 800; color: #0f2a4a; padding-bottom: 2.6mm; border-bottom: 0.7mm solid #1d4ed8; margin-bottom: 3.4mm; }
+  .toc-row { display: flex; align-items: baseline; font-size: 9.4pt; padding: 0.55mm 0; }
+  .toc-row .toc-t { flex: 0 1 auto; }
+  .toc-row .toc-dots { flex: 1 1 auto; border-bottom: 0.35mm dotted #94a3b8; margin: 0 1.6mm; min-width: 6mm; transform: translateY(-0.7mm); }
+  .toc-row .toc-p { flex: 0 0 auto; font-weight: 600; color: #1e3a5f; min-width: 5mm; text-align: right; }
+  .toc-row.lvl1 { font-weight: 700; color: #0f2a4a; padding-top: 1.4mm; font-size: 9.8pt; }
+  .toc-row.lvl2 { padding-left: 6mm; font-size: 9.1pt; color: #334155; }
+  .toc-row.figrow, .toc-row.tabrow { font-size: 8.6pt; color: #334155; }
+  .toc-row.figrow .toc-t, .toc-row.tabrow .toc-t { flex: 0 1 auto; }
+  .kw { font-size: 9.1pt; color: #334155; }
+  .abstract p { text-align: justify; }
+  .abstract .tag { display: inline-block; background: #e0e7ff; color: #1e3a5f; font-size: 7.6pt; font-weight: 700; letter-spacing: 0.8pt; text-transform: uppercase; padding: 0.5mm 1.8mm; border-radius: 1mm; margin-bottom: 1.8mm; }
+  .sig { text-align: right; color: #64748b; font-size: 8.4pt; margin-top: 4mm; }
+  .chap-summary { background: #f8fafc; border: 0.3mm solid #cbd5e1; border-left: 1.1mm solid #1d4ed8; padding: 2.4mm 3mm 1.2mm 3mm; margin-bottom: 3mm; font-size: 9pt; }
+  .chap-summary ul { margin-bottom: 1.2mm; }
+  .keep { break-inside: avoid; }
+  .dl { font-family: Consolas, monospace; font-size: 8pt; }
+</style>
+</head>
+<body>
+
+<!-- =================== COUVERTURE =================== -->
+<div class="page cover" id="cover">
+  <div class="band">
+    <div class="band-inner">
+      <div class="kicker">Mini-projet — Spring Boot &amp; microservices</div>
+      <div class="brand">
+        <div class="logo">CF</div>
+        <div>
+          <h1>CampusFlow</h1>
+          <p>Plateforme microservices de gestion des présences, des absences et des justificatifs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="body">
+    <div class="subtitle">Rapport de projet</div>
+    <div class="kind">Architecture, communication synchrone et asynchrone, sécurité et vérification par exécution réelle</div>
+    <div class="techline">Spring Boot 4.2.0 · Spring Cloud 2026.0.0 · Java 17 · Maven · MySQL 8.4 · RabbitMQ 4 · OpenFeign · JWT · OpenAPI / Swagger UI</div>
+    <table class="fields">
+      <tr><td class="lbl">Nom</td><td class="val"></td></tr>
+      <tr><td class="lbl">Prénom</td><td class="val"></td></tr>
+      <tr><td class="lbl">Groupe</td><td class="val"></td></tr>
+      <tr><td class="lbl">Établissement</td><td class="val"></td></tr>
+      <tr><td class="lbl">Encadrant</td><td class="val"></td></tr>
+      <tr><td class="lbl">Année universitaire</td><td class="fixed">2026 / 2027</td></tr>
+    </table>
+  </div>
+  <div class="cover-foot">
+    <span><b>CampusFlow</b> — dépôt de code, preuves d'exécution et scénario de démonstration : voir le fichier de livraison.</span>
+    <span>Document technique — v1.0</span>
+  </div>
+</div>
+
+<div id="front"></div>
+<div id="body-pages"></div>
+
+<!-- source masquée des blocs du corps (remplie par parts/*.js) -->
+<div id="source" aria-hidden="true" style="position:absolute; left:-12000px; top:0; width:174mm;"></div>
+<!-- source masquée des liminaires -->
+<div id="front-source" aria-hidden="true" style="position:absolute; left:-12000px; top:0; width:174mm;"></div>
+
+<!-- page de mesure masquée -->
+<div class="page" id="mpage" aria-hidden="true" style="position:absolute; left:-12000px; top:0;">
+  <div class="content" id="mpage-content"></div>
+</div>
+
+<script src="parts/01-front.js"></script>
+<script src="parts/02-intro.js"></script>
+<script src="parts/03-architecture.js"></script>
+<script src="parts/04-communication.js"></script>
+<script src="parts/05-securite.js"></script>
+<script src="parts/06-realis.js"></script>
+<script src="parts/07-conclusion.js"></script>
+
+<script>
+(async function () {
+  const MM = 3.779527559;
+  const source = document.getElementById('source');
+  const frontEl = document.getElementById('front');
+  const bodyEl = document.getElementById('body-pages');
+  const mpageContent = document.getElementById('mpage-content');
+  const mpage = document.getElementById('mpage');
+
+  source.innerHTML = (window.RAPPORT_PARTS || []).join('\n');
+
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch (e) { /* ignore */ }
+  }
+  const imgs = Array.from(source.querySelectorAll('img'));
+  await Promise.all(imgs.map(img => (img.complete && img.naturalWidth > 0)
+    ? Promise.resolve()
+    : new Promise(res => { img.onload = res; img.onerror = res; })));
+  await Promise.all(imgs.map(img => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())));
+
+  const contentH = mpageContent.getBoundingClientRect().height;
+  const heightCache = new Map();
+
+  function measureEl(el) {
+    if (heightCache.has(el)) return heightCache.get(el);
+    mpageContent.innerHTML = '';
+    const clone = el.cloneNode(true);
+    mpageContent.appendChild(clone);
+    const r = clone.getBoundingClientRect();
+    const mb = parseFloat(window.getComputedStyle(clone).marginBottom) || 0;
+    const h = r.height + mb;
+    heightCache.set(el, h);
+    return h;
+  }
+
+  const isHeading = (el) => /^(H1|H2|H3)$/.test(el.tagName);
+  const isAtomic = (el) => el.classList.contains('atomic');
+  const isChapter = (el) => el.classList.contains('chapter');
+
+  // Greedy pagination. A heading stays with the following block: its full height is
+  // required when the next block is atomic (figure/table), otherwise up to 80 mm.
+  function layout(items) {
+    const pages = [{ items: [] }];
+    let used = 0;
+    for (let i = 0; i < items.length; i++) {
+      const el = items[i];
+      const h = measureEl(el);
+      const current = pages[pages.length - 1];
+      if (isChapter(el) && current.items.length > 0) {
+        pages.push({ items: [] });
+        used = 0;
+      }
+      let need = h;
+      if (isHeading(el) && !isChapter(el)) {
+        let j = i + 1;
+        let extra = 0;
+        while (j < items.length && isHeading(items[j]) && !isChapter(items[j])) {
+          extra += measureEl(items[j]);
+          j++;
+        }
+        if (j < items.length && !isChapter(items[j])) {
+          const nextH = measureEl(items[j]);
+          need = h + extra + (isAtomic(items[j]) ? nextH : Math.min(nextH, 80 * MM));
+        }
+      }
+      if (used + need > contentH + 0.5 && pages[pages.length - 1].items.length > 0) {
+        pages.push({ items: [] });
+        used = 0;
+      }
+      pages[pages.length - 1].items.push(el);
+      used += h;
+    }
+    return pages;
+  }
+
+  function makePage(section, page) {
+    const pg = document.createElement('div');
+    pg.className = 'page';
+    const hdr = document.createElement('div');
+    hdr.className = 'hdr';
+    hdr.innerHTML = '<span><b>CampusFlow</b> — Rapport de projet Spring Boot</span><span>Année universitaire 2026/2027</span>';
+    const content = document.createElement('div');
+    content.className = 'content';
+    page.items.forEach(el => content.appendChild(el.cloneNode(true)));
+    const ftr = document.createElement('div');
+    ftr.className = 'ftr';
+    ftr.innerHTML = '<span>CampusFlow — Plateforme de gestion des présences et des justificatifs</span><span class="pnum">' + page.label + '</span>';
+    pg.append(hdr, content, ftr);
+    section.appendChild(pg);
+  }
+
+  function roman(n) {
+    const map = [[10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']];
+    let s = '';
+    for (const [v, sym] of map) { while (n >= v) { s += sym; n -= v; } }
+    return s;
+  }
+
+  // ---------- corps ----------
+  const bodyBlocks = Array.from(source.children);
+  const bodyPages = layout(bodyBlocks);
+  const pageOf = new Map();
+  let bodyCounter = 0;
+  bodyPages.forEach(pg => {
+    pg.label = String(++bodyCounter);
+    pg.items.forEach(el => pageOf.set(el, pg.label));
+  });
+
+  // ---------- listes liminaires ----------
+  const toc = [];
+  const figs = [];
+  const tabs = [];
+  let chapterSeen = false;
+  bodyBlocks.forEach(el => {
+    if (/^H1$/.test(el.tagName) && isChapter(el)) {
+      const title = el.getAttribute('data-toc') || el.textContent.replace(/\s+/g, ' ').trim();
+      toc.push({ level: 1, title, page: pageOf.get(el) });
+    } else if (/^H2$/.test(el.tagName)) {
+      toc.push({ level: 2, title: el.textContent.replace(/\s+/g, ' ').trim(), page: pageOf.get(el) });
+    } else if (el.classList.contains('figure')) {
+      const cap = el.querySelector('figcaption');
+      if (cap) figs.push({ html: cap.innerHTML.replace(/\s+/g, ' ').trim(), page: pageOf.get(el) });
+    } else if (el.classList.contains('tblwrap')) {
+      const cap = el.querySelector('.tcap');
+      if (cap) tabs.push({ html: cap.innerHTML.replace(/\s+/g, ' ').trim(), page: pageOf.get(el) });
+    }
+  });
+
+  function row(cls, html, page) {
+    const d = document.createElement('div');
+    d.className = 'toc-row ' + cls;
+    d.innerHTML = '<span class="toc-t">' + html + '</span><span class="toc-dots"></span><span class="toc-p">' + page + '</span>';
+    return d;
+  }
+
+  // ---------- liminaires ----------
+  const frontSource = document.getElementById('front-source');
+  frontSource.innerHTML = window.RAPPORT_FRONT || '';
+  const frontSections = [];
+
+  // Résumé
+  const abstractBlocks = Array.from(frontSource.children);
+  frontSections.push({ blocks: abstractBlocks });
+
+  const resPages = layout(abstractBlocks);
+  let frontCounter = 0;
+  const resLabel = roman(frontCounter + 1);
+  // TOC (construite après que les pages du corps sont connues)
+  const tocBlocks = [];
+  const tocTitle = document.createElement('div');
+  tocTitle.className = 'fm-title';
+  tocTitle.textContent = 'Table des matières';
+  tocBlocks.push(tocTitle);
+  tocBlocks.push(row('lvl1', 'Résumé', resLabel));
+  toc.forEach(e => tocBlocks.push(row(e.level === 1 ? 'lvl1' : 'lvl2', e.title, e.page)));
+  frontSections.push({ blocks: tocBlocks });
+
+  // Liste des figures
+  const lofBlocks = [];
+  const lofTitle = document.createElement('div');
+  lofTitle.className = 'fm-title';
+  lofTitle.textContent = 'Liste des figures';
+  lofBlocks.push(lofTitle);
+  figs.forEach(f => lofBlocks.push(row('figrow', f.html, f.page)));
+  frontSections.push({ blocks: lofBlocks });
+
+  // Liste des tableaux
+  const lotBlocks = [];
+  const lotTitle = document.createElement('div');
+  lotTitle.className = 'fm-title';
+  lotTitle.textContent = 'Liste des tableaux';
+  lotBlocks.push(lotTitle);
+  tabs.forEach(t => lotBlocks.push(row('tabrow', t.html, t.page)));
+  frontSections.push({ blocks: lotBlocks });
+
+  frontSections.forEach(sec => {
+    const pages = layout(sec.blocks);
+    pages.forEach(pg => {
+      pg.label = roman(++frontCounter);
+      makePage(frontEl, pg);
+    });
+  });
+
+  bodyPages.forEach(pg => makePage(bodyEl, pg));
+
+  // Nettoyage des éléments de travail
+  mpage.remove();
+  source.remove();
+  const fs = document.getElementById('front-source');
+  if (fs) fs.remove();
+  document.documentElement.setAttribute('data-ready', '1');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+$ curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/api/students
+401
+
+$ curl -s -X POST http://localhost:8080/api/auth/login -H "Content-Type: application/json" \
+       -d '{"email":"admin@campusflow.com","password":"Admin@123"}'
+HTTP 200 - role=ADMIN tokenType=Bearer (JWT stocke dans $TOKEN)
+
+$ curl -s http://localhost:8080/api/students -H "Authorization: Bearer $TOKEN"
+HTTP 200 - 8 etudiants renvoyes par student-service via la route lb://STUDENT-SERVICE
+  id=1 ETU001 Alice Dupont groupe=1
+  id=2 ETU002 Yassine Benali groupe=1
+  id=3 ETU003 Chloe Martin groupe=1
+  id=4 ETU004 Omar Haddad groupe=2
+  id=5 ETU005 Lea Bernard groupe=2
+  id=6 ETU006 Thomas Petit groupe=3
+  id=7 ETU007 Ines Laurent groupe=4
+  id=8 ETU008 Lucas Fontaine groupe=4
+
+$ curl -s "http://localhost:8080/api/sessions/timetable?groupId=4" -H "Authorization: Bearer $TOKEN"
+HTTP 200 - emploi du temps servi par academic-service via la route lb://ACADEMIC-SERVICE
+{
+  "groupId": 4,
+  "groupName": "L3-INFO-C",
+  "totalSessions": 1,
+  "days": [
+    {
+      "date": "2026-12-22",
+      "dayOfWeek": "TUESDAY",
+      "sessions": [
+        "Architecture microservices - TP1 08:00:00-10:00:00 salle D404"
+      ]
+    }
+  ]
+}
+
+$ curl -s http://localhost:8080/api/notifications/my -H "Authorization: Bearer $TOKEN_LUCAS"
+HTTP 200 - 2 notifications stockees en base, servies par notification-service via lb://NOTIFICATION-SERVICE
+  id=10 type=JUSTIFICATION_APPROVED titre="Justificatif approuvé" evenement=5e267de5-5446-4465-9f1e-3e1776738a28
+  id=7 type=ABSENCE_RECORDED titre="Absence enregistrée" evenement=9ecad879-fdbb-4d83-9124-cd20af81fa84:STUDENT

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" width="1000" height="780"><defs><marker id="ah-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="ah-uml" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="ah-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="ah-dash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs><rect x="0" y="0" width="1000" height="780" fill="#ffffff"/><rect x="20" y="20" width="320" height="122" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+<text x="32" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#7c2d12">attendance-service :8085 — producteur</text>
+<text x="32" y="62" font-family="Consolas, 'Courier New', monospace" font-size="9.3" font-weight="normal" fill="#7c2d12">• publishAttendanceCreated() → attendance.created</text>
+<text x="32" y="77" font-family="Consolas, 'Courier New', monospace" font-size="9.3" font-weight="normal" fill="#7c2d12">• publishStatusChangedToAbsent() →</text>
+<text x="32" y="91" font-family="Consolas, 'Courier New', monospace" font-size="9.3" font-weight="normal" fill="#7c2d12">    attendance.status.changed</text>
+<text x="32" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#9a3412">Publication après commit (TransactionSynchronization)</text>
+<rect x="360" y="20" width="280" height="122" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="372" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0f172a">Garanties côté producteur</text>
+<text x="372" y="61" font-family="Consolas, 'Courier New', monospace" font-size="9.1" font-weight="normal" fill="#1e293b">• publisher-confirm-type: correlated</text>
+<text x="372" y="76" font-family="Consolas, 'Courier New', monospace" font-size="9.1" font-weight="normal" fill="#1e293b">• publisher-returns: true</text>
+<text x="372" y="91" font-family="Consolas, 'Courier New', monospace" font-size="9.1" font-weight="normal" fill="#1e293b">• mandatory: true</text>
+<text x="372" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="9.9" font-weight="normal" fill="#1e293b">• échange et files durables</text>
+<text x="372" y="121" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="normal" fill="#1e293b">• message non routable renvoyé au producteur</text>
+<rect x="660" y="20" width="320" height="122" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+<text x="672" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#7c2d12">justification-service :8086 — producteur</text>
+<text x="672" y="63" font-family="Consolas, 'Courier New', monospace" font-size="9.6" font-weight="normal" fill="#7c2d12">JustificationService.publishDecision()</text>
+<text x="672" y="80" font-family="Consolas, 'Courier New', monospace" font-size="9.3" font-weight="normal" fill="#7c2d12">• routing key : justification.decided</text>
+<text x="672" y="97" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#9a3412">Décision APPROVED ou REJECTED →</text>
+<text x="672" y="111" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#9a3412">événement JustificationDecidedEvent</text>
+<text x="672" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#9a3412">Publication après commit</text>
+<line x1="180" y1="142" x2="416" y2="198" stroke="#c2410c" stroke-width="1.7" marker-end="url(#ah-orange)"/>
+<line x1="820" y1="142" x2="584" y2="198" stroke="#c2410c" stroke-width="1.7" marker-end="url(#ah-orange)"/>
+<rect x="320" y="200" width="360" height="98" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.2"/>
+<text x="500" y="223" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Exchange campusflow.events</text>
+<text x="500" y="241" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="normal" fill="#7c2d12" text-anchor="middle">type : topic · durable : true</text>
+<text x="500" y="259" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#9a3412" text-anchor="middle">routing keys publiées :</text>
+<text x="500" y="275" font-family="Consolas, 'Courier New', monospace" font-size="9.2" font-weight="normal" fill="#7c2d12" text-anchor="middle">attendance.created · attendance.status.changed</text>
+<text x="500" y="289" font-family="Consolas, 'Courier New', monospace" font-size="9.2" font-weight="normal" fill="#7c2d12" text-anchor="middle">justification.decided</text>
+<path d="M500,298 V320 H170 V346" fill="none" stroke="#c2410c" stroke-width="1.7" marker-end="url(#ah-orange)"/>
+<line x1="500" y1="298" x2="500" y2="346" stroke="#c2410c" stroke-width="1.7" marker-end="url(#ah-orange)"/>
+<path d="M500,298 V320 H830 V346" fill="none" stroke="#c2410c" stroke-width="1.7" marker-end="url(#ah-orange)"/>
+<rect x="20" y="350" width="300" height="112" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+<text x="32" y="372" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#7c2d12">notification.attendance.queue</text>
+<text x="32" y="391" font-family="Consolas, 'Courier New', monospace" font-size="9.9" font-weight="normal" fill="#9a3412">RK : attendance.created</text>
+<text x="32" y="407" font-family="Consolas, 'Courier New', monospace" font-size="9.9" font-weight="normal" fill="#334155">AttendanceCreatedEvent</text>
+<text x="32" y="427" font-family="Segoe UI, Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#7c2d12">→ ABSENCE_RECORDED (étudiant)</text>
+<text x="32" y="443" font-family="Segoe UI, Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#7c2d12">→ ABSENCE_THRESHOLD_EXCEEDED (ADMIN, si seuil)</text>
+<rect x="350" y="350" width="300" height="112" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+<text x="362" y="372" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#7c2d12">notification.attendance-status.queue</text>
+<text x="362" y="391" font-family="Consolas, 'Courier New', monospace" font-size="9.9" font-weight="normal" fill="#9a3412">RK : attendance.status.changed</text>
+<text x="362" y="407" font-family="Consolas, 'Courier New', monospace" font-size="9.9" font-weight="normal" fill="#334155">AttendanceStatusChangedEvent</text>
+<text x="362" y="427" font-family="Segoe UI, Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#7c2d12">→ ABSENCE_RECORDED (étudiant)</text>
+<text x="362" y="443" font-family="Segoe UI, Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#7c2d12">→ ABSENCE_THRESHOLD_EXCEEDED (ADMIN, si seuil)</text>
+<rect x="680" y="350" width="300" height="112" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+<text x="692" y="372" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#7c2d12">notification.justification.queue</text>
+<text x="692" y="391" font-family="Consolas, 'Courier New', monospace" font-size="9.9" font-weight="normal" fill="#9a3412">RK : justification.decided</text>
+<text x="692" y="407" font-family="Consolas, 'Courier New', monospace" font-size="9.9" font-weight="normal" fill="#334155">JustificationDecidedEvent</text>
+<text x="692" y="427" font-family="Segoe UI, Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#7c2d12">→ JUSTIFICATION_APPROVED (étudiant)</text>
+<text x="692" y="443" font-family="Segoe UI, Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#7c2d12">→ JUSTIFICATION_REJECTED (étudiant)</text>
+<path d="M170,462 V496 H400 V524" fill="none" stroke="#15803d" stroke-width="1.6" marker-end="url(#ah-green)"/>
+<line x1="500" y1="462" x2="500" y2="524" stroke="#15803d" stroke-width="1.6" marker-end="url(#ah-green)"/>
+<path d="M830,462 V496 H600 V524" fill="none" stroke="#15803d" stroke-width="1.6" marker-end="url(#ah-green)"/>
+<rect x="250" y="526" width="500" height="92" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="262" y="548" font-family="Segoe UI, Arial, sans-serif" font-size="12.8" font-weight="700" fill="#14532d">notification-service :8087 — consommateur</text>
+<text x="262" y="567" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="normal" fill="#166534">NotificationEventConsumer (@RabbitListener)</text>
+<text x="262" y="585" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#14532d">→ NotificationEventService : idempotence (event_id unique), persistance MySQL</text>
+<text x="262" y="601" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#14532d">→ API REST /api/notifications/** (consultation, marquage lu)</text>
+<rect x="20" y="640" width="960" height="126" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6 4"/>
+<path d="M280,618 V630 H141 V672" fill="none" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#ah-red)"/>
+<text x="968" y="660" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#b91c1c" text-anchor="end">Rejet après 3 échecs (retry max-attempts: 3, backoff) → dead-letter vers campusflow.dlx</text>
+<rect x="36" y="674" width="210" height="62" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="141" y="694" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">campusflow.dlx</text>
+<text x="141" y="709" font-family="Segoe UI, Arial, sans-serif" font-size="9.7" font-weight="normal" fill="#7f1d1d" text-anchor="middle">exchange topic durable</text>
+<text x="141" y="723" font-family="Segoe UI, Arial, sans-serif" font-size="9.7" font-weight="normal" fill="#7f1d1d" text-anchor="middle">dead-letter des 3 files</text>
+<path d="M246,702 H262 V668" fill="none" stroke="#b91c1c" stroke-width="1.4"/>
+<path d="M262,668 H430 V672" fill="none" stroke="#b91c1c" stroke-width="1.4" marker-end="url(#ah-red)"/>
+<path d="M430,668 H645 V672" fill="none" stroke="#b91c1c" stroke-width="1.4" marker-end="url(#ah-red)"/>
+<path d="M645,668 H860 V672" fill="none" stroke="#b91c1c" stroke-width="1.4" marker-end="url(#ah-red)"/>
+<rect x="330" y="674" width="200" height="62" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="430" y="695" font-family="Consolas, 'Courier New', monospace" font-size="9.3" font-weight="700" fill="#7f1d1d" text-anchor="middle">notification.attendance.dlq</text>
+<text x="430" y="711" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="normal" fill="#7f1d1d" text-anchor="middle">file morte (DLQ)</text>
+<rect x="545" y="674" width="200" height="62" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="645" y="695" font-family="Consolas, 'Courier New', monospace" font-size="9.3" font-weight="700" fill="#7f1d1d" text-anchor="middle">notification.attendance-status.dlq</text>
+<text x="645" y="711" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="normal" fill="#7f1d1d" text-anchor="middle">file morte (DLQ)</text>
+<rect x="760" y="674" width="200" height="62" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="860" y="695" font-family="Consolas, 'Courier New', monospace" font-size="9.3" font-weight="700" fill="#7f1d1d" text-anchor="middle">notification.justification.dlq</text>
+<text x="860" y="711" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="normal" fill="#7f1d1d" text-anchor="middle">file morte (DLQ)</text>
+<text x="32" y="752" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" font-weight="normal" fill="#7f1d1d">Les 3 files principales portent les arguments x-dead-letter-exchange = campusflow.dlx et x-dead-letter-routing-key ; preuve : docs/preuves/dlq-message.json (en-tête x-death).</text></svg>

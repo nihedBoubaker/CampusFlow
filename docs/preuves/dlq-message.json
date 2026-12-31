@@ -1,0 +1,33 @@
+[
+  {
+    "payload_bytes": 32,
+    "redelivered": true,
+    "exchange": "campusflow.dlx",
+    "routing_key": "notification.attendance.dlq",
+    "message_count": 0,
+    "properties": {
+      "headers": {
+        "x-death": [
+          {
+            "count": 1,
+            "exchange": "campusflow.events",
+            "queue": "notification.attendance.queue",
+            "reason": "rejected",
+            "routing-keys": [
+              "attendance.created"
+            ],
+            "time": 1798309355
+          }
+        ],
+        "x-first-death-exchange": "campusflow.events",
+        "x-first-death-queue": "notification.attendance.queue",
+        "x-first-death-reason": "rejected",
+        "x-last-death-exchange": "campusflow.events",
+        "x-last-death-queue": "notification.attendance.queue",
+        "x-last-death-reason": "rejected"
+      }
+    },
+    "payload": "ceci-n-est-pas-un-evenement-json",
+    "payload_encoding": "string"
+  }
+]

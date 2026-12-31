@@ -1,0 +1,21 @@
+$ mvn -B test
+
+[INFO] CampusFlow             : aucun test unitaire (composant d infrastructure)
+[INFO] common-jwt             : Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] common-events          : aucun test unitaire (composant d infrastructure)
+[INFO] common-messaging       : Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] common-security        : Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] config-service         : aucun test unitaire (composant d infrastructure)
+[INFO] discovery-service      : aucun test unitaire (composant d infrastructure)
+[INFO] gateway-service        : Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] auth-service           : Tests run: 44, Failures: 0, Errors: 0, Skipped: 0
+[INFO] student-service        : Tests run: 33, Failures: 0, Errors: 0, Skipped: 0
+[INFO] professor-service      : Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] academic-service       : Tests run: 46, Failures: 0, Errors: 0, Skipped: 0
+[INFO] attendance-service     : Tests run: 40, Failures: 0, Errors: 0, Skipped: 0
+[INFO] justification-service  : Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] notification-service   : Tests run: 41, Failures: 0, Errors: 0, Skipped: 0
+[INFO] report-service         : Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] Total tests executes : 310 - 0 echec, 0 erreur
+[INFO] BUILD SUCCESS  (Total time: 04:50 min)

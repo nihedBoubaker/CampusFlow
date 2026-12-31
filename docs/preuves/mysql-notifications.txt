@@ -1,0 +1,17 @@
+$ mysql -h 127.0.0.1 -P 3307 -u root --default-character-set=utf8mb4 --table campusflow_notification -e \
+    "SELECT id, recipient_role AS role, student_id, type, title, event_id, CAST(is_read AS UNSIGNED) AS is_read, read_at FROM notifications ORDER BY id;"
+
++----+---------+------------+----------------------------+---------------------------+----------------------------------------------+---------+----------------------------+
+| id | role    | student_id | type                       | title                     | event_id                                     | is_read | read_at                    |
++----+---------+------------+----------------------------+---------------------------+----------------------------------------------+---------+----------------------------+
+|  1 | ADMIN   |       NULL | ABSENCE_THRESHOLD_EXCEEDED | Seuil d'absence dépassé   | NULL                                         |       0 | NULL                       |
+|  2 | ADMIN   |       NULL | ABSENCE_THRESHOLD_EXCEEDED | Seuil d'absence dépassé   | NULL                                         |       0 | NULL                       |
+|  3 | STUDENT |          1 | JUSTIFICATION_APPROVED     | Justificatif approuvé     | NULL                                         |       0 | NULL                       |
+|  4 | STUDENT |          2 | ABSENCE_RECORDED           | Absence enregistrée       | NULL                                         |       0 | NULL                       |
+|  5 | STUDENT |          2 | ABSENCE_RECORDED           | Absence enregistrée       | NULL                                         |       0 | NULL                       |
+|  6 | STUDENT |          5 | ABSENCE_RECORDED           | Absence enregistrée       | NULL                                         |       0 | NULL                       |
+|  7 | STUDENT |          8 | ABSENCE_RECORDED           | Absence enregistrée       | 9ecad879-fdbb-4d83-9124-cd20af81fa84:STUDENT |       1 | 2026-12-26 18:03:58.904104 |
+|  8 | ADMIN   |       NULL | ABSENCE_THRESHOLD_EXCEEDED | Seuil d'absence dépassé   | 9ecad879-fdbb-4d83-9124-cd20af81fa84:ADMIN   |       0 | NULL                       |
+|  9 | STUDENT |          5 | JUSTIFICATION_REJECTED     | Justificatif rejeté       | f466aff7-225a-4a3d-bab1-0b2410367876         |       0 | NULL                       |
+| 10 | STUDENT |          8 | JUSTIFICATION_APPROVED     | Justificatif approuvé     | 5e267de5-5446-4465-9f1e-3e1776738a28         |       0 | NULL                       |
++----+---------+------------+----------------------------+---------------------------+----------------------------------------------+---------+----------------------------+

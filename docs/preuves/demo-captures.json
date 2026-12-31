@@ -1,0 +1,3109 @@
+{
+  "generatedAt": "2026-12-26T18:04:01.526Z",
+  "passed": 226,
+  "failed": 0,
+  "steps": [
+    {
+      "step": 1,
+      "title": "Config Server : configuration centralisee",
+      "checks": [
+        {
+          "name": "GET http://localhost:8888/academic-service/default -> 200",
+          "ok": true
+        },
+        {
+          "name": "nom du service servi",
+          "ok": true
+        },
+        {
+          "name": "port 8084 et datasource servis par le Config Server",
+          "ok": true
+        },
+        {
+          "name": "le Config Server lit le depot config-repo (Git/classpath)",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8888/application/default -> 200",
+          "ok": true
+        },
+        {
+          "name": "configuration commune servie (JWT + seuil d'absence + Jackson 2)",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "configAcademic": {
+          "method": "GET",
+          "url": "http://localhost:8888/academic-service/default",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "name": "academic-service",
+            "profiles": [
+              "default"
+            ],
+            "label": null,
+            "version": null,
+            "state": null,
+            "propertySources": [
+              {
+                "name": "classpath:/config-repo/academic-service.yml",
+                "source": {
+                  "server.port": 8084,
+                  "spring.datasource.url": "jdbc:mysql://localhost:3306/campusflow_academic?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC",
+                  "spring.datasource.username": "campusflow",
+                  "spring.datasource.password": "<masque>",
+                  "spring.datasource.driver-class-name": "com.mysql.cj.jdbc.Driver",
+                  "spring.jpa.hibernate.ddl-auto": "update",
+                  "spring.jpa.open-in-view": false
+                }
+              },
+              {
+                "name": "classpath:/config-repo/application.yml",
+                "source": {
+                  "spring.http.converters.preferred-json-mapper": "jackson2",
+                  "spring.jackson2.serialization.write-dates-as-timestamps": false,
+                  "spring.jackson2.default-property-inclusion": "non_null",
+                  "spring.cloud.openfeign.client.config.default.connect-timeout": 5000,
+                  "spring.cloud.openfeign.client.config.default.read-timeout": 10000,
+                  "spring.rabbitmq.host": "${RABBITMQ_HOST:localhost}",
+                  "spring.rabbitmq.port": "${RABBITMQ_PORT:5672}",
+                  "spring.rabbitmq.username": "${RABBITMQ_USERNAME:campusflow}",
+                  "spring.rabbitmq.password": "<masque>",
+                  "spring.rabbitmq.connection-timeout": "5s",
+                  "spring.rabbitmq.publisher-confirm-type": "correlated",
+                  "spring.rabbitmq.publisher-returns": true,
+                  "spring.rabbitmq.template.mandatory": true,
+                  "spring.rabbitmq.listener.simple.auto-startup": true,
+                  "spring.rabbitmq.listener.simple.acknowledge-mode": "auto",
+                  "spring.rabbitmq.listener.simple.default-requeue-rejected": false,
+                  "spring.rabbitmq.listener.simple.retry.enabled": true,
+                  "spring.rabbitmq.listener.simple.retry.max-attempts": 3,
+                  "spring.rabbitmq.listener.simple.retry.initial-interval": "500ms",
+                  "spring.rabbitmq.listener.simple.retry.multiplier": 2,
+                  "spring.rabbitmq.listener.simple.retry.max-interval": "2000ms",
+                  "eureka.client.service-url.defaultZone": "http://localhost:8761/eureka/",
+                  "eureka.client.register-with-eureka": true,
+                  "eureka.client.fetch-registry": true,
+                  "eureka.client.registry-fetch-interval-seconds": 5,
+                  "eureka.instance.prefer-ip-address": true,
+                  "eureka.instance.lease-renewal-interval-in-seconds": 10,
+                  "eureka.instance.lease-expiration-duration-in-seconds": 30,
+                  "management.endpoints.web.exposure.include": "health,info",
+                  "springdoc.swagger-ui.path": "/swagger-ui.html",
+                  "campusflow.security.jwt.secret": "<masque>",
+                  "campusflow.security.jwt.expiration-ms": 86400000,
+                  "campusflow.attendance.absence-threshold-percent": 25
+                }
+              }
+            ]
+          }
+        },
+        "configApplication": {
+          "method": "GET",
+          "url": "http://localhost:8888/application/default",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "name": "application",
+            "profiles": [
+              "default"
+            ],
+            "label": null,
+            "version": null,
+            "state": null,
+            "propertySources": [
+              {
+                "name": "classpath:/config-repo/application.yml",
+                "source": {
+                  "spring.http.converters.preferred-json-mapper": "jackson2",
+                  "spring.jackson2.serialization.write-dates-as-timestamps": false,
+                  "spring.jackson2.default-property-inclusion": "non_null",
+                  "spring.cloud.openfeign.client.config.default.connect-timeout": 5000,
+                  "spring.cloud.openfeign.client.config.default.read-timeout": 10000,
+                  "spring.rabbitmq.host": "${RABBITMQ_HOST:localhost}",
+                  "spring.rabbitmq.port": "${RABBITMQ_PORT:5672}",
+                  "spring.rabbitmq.username": "${RABBITMQ_USERNAME:campusflow}",
+                  "spring.rabbitmq.password": "<masque>",
+                  "spring.rabbitmq.connection-timeout": "5s",
+                  "spring.rabbitmq.publisher-confirm-type": "correlated",
+                  "spring.rabbitmq.publisher-returns": true,
+                  "spring.rabbitmq.template.mandatory": true,
+                  "spring.rabbitmq.listener.simple.auto-startup": true,
+                  "spring.rabbitmq.listener.simple.acknowledge-mode": "auto",
+                  "spring.rabbitmq.listener.simple.default-requeue-rejected": false,
+                  "spring.rabbitmq.listener.simple.retry.enabled": true,
+                  "spring.rabbitmq.listener.simple.retry.max-attempts": 3,
+                  "spring.rabbitmq.listener.simple.retry.initial-interval": "500ms",
+                  "spring.rabbitmq.listener.simple.retry.multiplier": 2,
+                  "spring.rabbitmq.listener.simple.retry.max-interval": "2000ms",
+                  "eureka.client.service-url.defaultZone": "http://localhost:8761/eureka/",
+                  "eureka.client.register-with-eureka": true,
+                  "eureka.client.fetch-registry": true,
+                  "eureka.client.registry-fetch-interval-seconds": 5,
+                  "eureka.instance.prefer-ip-address": true,
+                  "eureka.instance.lease-renewal-interval-in-seconds": 10,
+                  "eureka.instance.lease-expiration-duration-in-seconds": 30,
+                  "management.endpoints.web.exposure.include": "health,info",
+                  "springdoc.swagger-ui.path": "/swagger-ui.html",
+                  "campusflow.security.jwt.secret": "<masque>",
+                  "campusflow.security.jwt.expiration-ms": 86400000,
+                  "campusflow.attendance.absence-threshold-percent": 25
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": 2,
+      "title": "Discovery Server (Eureka) : enregistrement des services",
+      "checks": [
+        {
+          "name": "GET http://localhost:8761/eureka/apps (Accept: application/json) -> 200",
+          "ok": true
+        },
+        {
+          "name": "9 applications enregistrees",
+          "ok": true
+        },
+        {
+          "name": "AUTH-SERVICE UP sur le port 8081",
+          "ok": true
+        },
+        {
+          "name": "STUDENT-SERVICE UP sur le port 8082",
+          "ok": true
+        },
+        {
+          "name": "PROFESSOR-SERVICE UP sur le port 8083",
+          "ok": true
+        },
+        {
+          "name": "ACADEMIC-SERVICE UP sur le port 8084",
+          "ok": true
+        },
+        {
+          "name": "ATTENDANCE-SERVICE UP sur le port 8085",
+          "ok": true
+        },
+        {
+          "name": "JUSTIFICATION-SERVICE UP sur le port 8086",
+          "ok": true
+        },
+        {
+          "name": "NOTIFICATION-SERVICE UP sur le port 8087",
+          "ok": true
+        },
+        {
+          "name": "REPORT-SERVICE UP sur le port 8088",
+          "ok": true
+        },
+        {
+          "name": "GATEWAY-SERVICE UP sur le port 8080",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "eurekaApps": {
+          "method": "GET",
+          "url": "http://localhost:8761/eureka/apps",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "applications": [
+              {
+                "name": "GATEWAY-SERVICE",
+                "status": "UP",
+                "hostName": "192.168.80.1",
+                "ipAddr": "192.168.80.1",
+                "port": 8080,
+                "instanceId": "localhost:gateway-service:8080"
+              },
+              {
+                "name": "AUTH-SERVICE",
+                "status": "UP",
+                "hostName": "192.168.80.1",
+                "ipAddr": "192.168.80.1",
+                "port": 8081,
+                "instanceId": "localhost:auth-service:8081"
+              },
+              {
+                "name": "STUDENT-SERVICE",
+                "status": "UP",
+                "hostName": "192.168.80.1",
+                "ipAddr": "192.168.80.1",
+                "port": 8082,
+                "instanceId": "localhost:student-service:8082"
+              },
+              {
+                "name": "PROFESSOR-SERVICE",
+                "status": "UP",
+                "hostName": "192.168.80.1",
+                "ipAddr": "192.168.80.1",
+                "port": 8083,
+                "instanceId": "localhost:professor-service:8083"
+              },
+              {
+                "name": "ACADEMIC-SERVICE",
+                "status": "UP",
+                "hostName": "192.168.80.1",
+                "ipAddr": "192.168.80.1",
+                "port": 8084,
+                "instanceId": "localhost:academic-service:8084"
+              },
+              {
+                "name": "ATTENDANCE-SERVICE",
+                "status": "UP",
+                "hostName": "192.168.80.1",
+                "ipAddr": "192.168.80.1",
+                "port": 8085,
+                "instanceId": "localhost:attendance-service:8085"
+              },
+              {
+                "name": "JUSTIFICATION-SERVICE",
+                "status": "UP",
+                "hostName": "192.168.80.1",
+                "ipAddr": "192.168.80.1",
+                "port": 8086,
+                "instanceId": "localhost:justification-service:8086"
+              },
+              {
+                "name": "NOTIFICATION-SERVICE",
+                "status": "UP",
+                "hostName": "192.168.80.1",
+                "ipAddr": "192.168.80.1",
+                "port": 8087,
+                "instanceId": "localhost:notification-service:8087"
+              },
+              {
+                "name": "REPORT-SERVICE",
+                "status": "UP",
+                "hostName": "192.168.80.1",
+                "ipAddr": "192.168.80.1",
+                "port": 8088,
+                "instanceId": "localhost:report-service:8088"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": 3,
+      "title": "Gateway : routage dynamique via Eureka (lb://)",
+      "checks": [
+        {
+          "name": "POST http://localhost:8080/api/auth/login (routage lb://auth-service) -> 200",
+          "ok": true
+        },
+        {
+          "name": "jeton ADMIN recu via la passerelle",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8080/api/students sans jeton -> 401 (filtre JWT de la passerelle)",
+          "ok": true
+        },
+        {
+          "name": "message du filtre global",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8080/api/students avec jeton (lb://student-service) -> 200",
+          "ok": true
+        },
+        {
+          "name": "6 etudiants du seed via la passerelle",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8080/api/sessions/timetable?... (lb://academic-service) -> 200",
+          "ok": true
+        },
+        {
+          "name": "3 seances du groupe 1 sur la semaine via la passerelle",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "gatewayUnauthorized": {
+          "method": "GET",
+          "url": "http://localhost:8080/api/students",
+          "status": 401,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:33.133484800Z",
+            "status": 401,
+            "error": "Unauthorized",
+            "message": "Missing or invalid Authorization header: a Bearer JWT token is required",
+            "path": "/api/students"
+          }
+        },
+        "gatewayStudents": {
+          "method": "GET",
+          "url": "http://localhost:8080/api/students",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "count": 6,
+            "first": {
+              "id": 1,
+              "studentNumber": "ETU001",
+              "firstName": "Alice",
+              "lastName": "Dupont",
+              "email": "alice.dupont@campusflow.com",
+              "phone": "+33601020304",
+              "dateOfBirth": "2004-03-12",
+              "groupId": 1,
+              "createdAt": "2026-12-26T17:59:46.505713Z",
+              "updatedAt": "2026-12-26T17:59:46.505713Z"
+            }
+          }
+        },
+        "gatewayTimetable": {
+          "method": "GET",
+          "url": "http://localhost:8080/api/sessions/timetable?groupId=1&from=2026-12-14&to=2026-12-18",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "groupId": 1,
+            "groupName": "L2-INFO-A",
+            "from": "2026-12-14",
+            "to": "2026-12-18",
+            "totalSessions": 3,
+            "days": [
+              {
+                "date": "2026-12-14",
+                "dayOfWeek": "MONDAY",
+                "sessions": [
+                  {
+                    "id": 1,
+                    "title": "Seance 1 - Spring Boot Fundamentals",
+                    "subjectId": 1,
+                    "subjectCode": "SPRING",
+                    "subjectName": "Java EE & Spring Boot",
+                    "groupId": 1,
+                    "groupName": "L2-INFO-A",
+                    "professorId": 1,
+                    "room": "A101",
+                    "date": "2026-12-14",
+                    "startTime": "08:00:00",
+                    "endTime": "10:00:00",
+                    "createdAt": "2026-12-26T18:00:51.034218Z",
+                    "updatedAt": "2026-12-26T18:00:51.034218Z"
+                  }
+                ]
+              },
+              {
+                "date": "2026-12-16",
+                "dayOfWeek": "WEDNESDAY",
+                "sessions": [
+                  {
+                    "id": 2,
+                    "title": "Seance 2 - Spring Data JPA",
+                    "subjectId": 1,
+                    "subjectCode": "SPRING",
+                    "subjectName": "Java EE & Spring Boot",
+                    "groupId": 1,
+                    "groupName": "L2-INFO-A",
+                    "professorId": 1,
+                    "room": "A101",
+                    "date": "2026-12-16",
+                    "startTime": "08:00:00",
+                    "endTime": "10:00:00",
+                    "createdAt": "2026-12-26T18:00:51.055324Z",
+                    "updatedAt": "2026-12-26T18:00:51.055324Z"
+                  }
+                ]
+              },
+              {
+                "date": "2026-12-18",
+                "dayOfWeek": "FRIDAY",
+                "sessions": [
+                  {
+                    "id": 4,
+                    "title": "Seance 1 - Reseaux et Securite",
+                    "subjectId": 3,
+                    "subjectCode": "RES",
+                    "subjectName": "Reseaux et Securite",
+                    "groupId": 1,
+                    "groupName": "L2-INFO-A",
+                    "professorId": 1,
+                    "room": "C303",
+                    "date": "2026-12-18",
+                    "startTime": "14:00:00",
+                    "endTime": "16:00:00",
+                    "createdAt": "2026-12-26T18:00:51.079990Z",
+                    "updatedAt": "2026-12-26T18:00:51.079990Z"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": 4,
+      "title": "Comptes : creation d'un administrateur et regle d'inscription",
+      "checks": [
+        {
+          "name": "POST http://localhost:8081/api/auth/users (ADMIN) -> 201",
+          "ok": true
+        },
+        {
+          "name": "identifiant du nouveau compte",
+          "ok": true
+        },
+        {
+          "name": "role ADMIN",
+          "ok": true
+        },
+        {
+          "name": "aucun mot de passe ni hash dans la reponse",
+          "ok": true
+        },
+        {
+          "name": "POST http://localhost:8081/api/auth/register avec role ADMIN -> 403",
+          "ok": true
+        },
+        {
+          "name": "message de refus",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "createAdminUser": {
+          "method": "POST",
+          "url": "http://localhost:8081/api/auth/users",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 10,
+            "email": "demo.admin@campusflow.com",
+            "firstName": "Demo",
+            "lastName": "Admin",
+            "role": "ADMIN",
+            "enabled": true,
+            "createdAt": "2026-12-26T18:03:34.453685700Z",
+            "updatedAt": "2026-12-26T18:03:34.453685700Z"
+          }
+        },
+        "registerAdminForbidden": {
+          "method": "POST",
+          "url": "http://localhost:8081/api/auth/register",
+          "status": 403,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:34.519917500Z",
+            "status": 403,
+            "error": "Forbidden",
+            "message": "Public registration cannot create ADMIN accounts",
+            "path": "/api/auth/register"
+          }
+        }
+      }
+    },
+    {
+      "step": 5,
+      "title": "Securite : authentification, JWT et Authorize Swagger",
+      "checks": [
+        {
+          "name": "POST http://localhost:8081/api/auth/login (admin@campusflow.com) -> 200",
+          "ok": true
+        },
+        {
+          "name": "tokenType",
+          "ok": true
+        },
+        {
+          "name": "duree de validite (ms)",
+          "ok": true
+        },
+        {
+          "name": "role",
+          "ok": true
+        },
+        {
+          "name": "userId",
+          "ok": true
+        },
+        {
+          "name": "algorithme de signature",
+          "ok": true
+        },
+        {
+          "name": "claims uid=1, role=ADMIN, sub=admin@campusflow.com, exp present",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8081/api/auth/validate?token=<jeton-tronque>",
+          "ok": true
+        },
+        {
+          "name": "jeton valide (valid=true, userId=1, role=ADMIN)",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8081/api/auth/me (Bearer admin) -> 200",
+          "ok": true
+        },
+        {
+          "name": "/me renvoie l'administrateur",
+          "ok": true
+        },
+        {
+          "name": "POST /api/auth/login mauvais mot de passe -> 401",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "loginAdmin": {
+          "method": "POST",
+          "url": "http://localhost:8081/api/auth/login",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "token": "eyJhbGciOiJIUzI1...<tronque>",
+            "tokenType": "Bearer",
+            "expiresIn": 86400000,
+            "userId": 1,
+            "email": "admin@campusflow.com",
+            "role": "ADMIN",
+            "firstName": "Admin",
+            "lastName": "CampusFlow"
+          }
+        },
+        "jwtDecoded": {
+          "header": {
+            "alg": "HS512"
+          },
+          "claims": {
+            "sub": "admin@campusflow.com",
+            "uid": 1,
+            "role": "ADMIN",
+            "iat": 1798308214,
+            "exp": 1798394614
+          }
+        },
+        "validateToken": {
+          "method": "GET",
+          "url": "http://localhost:8081/api/auth/validate?token=<jeton-tronque>",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "valid": true,
+            "userId": 1,
+            "email": "admin@campusflow.com",
+            "role": "ADMIN"
+          }
+        },
+        "me": {
+          "method": "GET",
+          "url": "http://localhost:8081/api/auth/me",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "id": 1,
+            "email": "admin@campusflow.com",
+            "firstName": "Admin",
+            "lastName": "CampusFlow",
+            "role": "ADMIN",
+            "enabled": true,
+            "createdAt": "2026-12-26T17:59:10.450479Z",
+            "updatedAt": "2026-12-26T17:59:10.450479Z"
+          }
+        },
+        "loginBadPassword": {
+          "method": "POST",
+          "url": "http://localhost:8081/api/auth/login",
+          "status": 401,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:34.759516200Z",
+            "status": 401,
+            "error": "Unauthorized",
+            "message": "Invalid email or password",
+            "path": "/api/auth/login"
+          }
+        }
+      }
+    },
+    {
+      "step": 6,
+      "title": "Professeur : creation du profil et du compte",
+      "checks": [
+        {
+          "name": "POST http://localhost:8083/api/professors -> 201",
+          "ok": true
+        },
+        {
+          "name": "identifiant professeur",
+          "ok": true
+        },
+        {
+          "name": "profil professeur (departement 1, aucune matiere au depart)",
+          "ok": true
+        },
+        {
+          "name": "POST http://localhost:8081/api/auth/users (PROFESSOR, professorId=3) -> 201",
+          "ok": true
+        },
+        {
+          "name": "compte professeur cree (id 11, role PROFESSOR, professorId 3)",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "createProfessor": {
+          "method": "POST",
+          "url": "http://localhost:8083/api/professors",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 3,
+            "employeeNumber": "MOR001",
+            "firstName": "Claire",
+            "lastName": "Moreau",
+            "email": "claire.moreau@campusflow.com",
+            "phone": "+33 6 12 34 56 78",
+            "departmentId": 1,
+            "subjectIds": [],
+            "createdAt": "2026-12-26T18:03:35.376151800Z",
+            "updatedAt": "2026-12-26T18:03:35.376151800Z"
+          }
+        },
+        "createProfessorAccount": {
+          "method": "POST",
+          "url": "http://localhost:8081/api/auth/users",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 11,
+            "email": "claire.moreau@campusflow.com",
+            "firstName": "Claire",
+            "lastName": "Moreau",
+            "role": "PROFESSOR",
+            "professorId": 3,
+            "enabled": true,
+            "createdAt": "2026-12-26T18:03:35.525628300Z",
+            "updatedAt": "2026-12-26T18:03:35.525628300Z"
+          }
+        }
+      }
+    },
+    {
+      "step": 7,
+      "title": "Referentiel academique : matiere, affectation, groupe",
+      "checks": [
+        {
+          "name": "POST http://localhost:8084/api/subjects -> 201",
+          "ok": true
+        },
+        {
+          "name": "matiere creee (id 4, code ARCH)",
+          "ok": true
+        },
+        {
+          "name": "matiere enrichie (departement, aucun professeur)",
+          "ok": true
+        },
+        {
+          "name": "PUT http://localhost:8084/api/subjects/4/professors/3 -> 200",
+          "ok": true
+        },
+        {
+          "name": "professeur 3 affecte a la matiere 4",
+          "ok": true
+        },
+        {
+          "name": "POST http://localhost:8084/api/groups -> 201",
+          "ok": true
+        },
+        {
+          "name": "groupe cree (id 4, L3-INFO-C)",
+          "ok": true
+        },
+        {
+          "name": "groupe rattache a la classe 2 (L3 Informatique, departement 1)",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "createSubject": {
+          "method": "POST",
+          "url": "http://localhost:8084/api/subjects",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 4,
+            "code": "ARCH",
+            "name": "Architecture logicielle",
+            "description": "Microservices, Spring Cloud et communication distribuee",
+            "credits": 4,
+            "departmentId": 1,
+            "departmentName": "Informatique",
+            "professorIds": [],
+            "createdAt": "2026-12-26T18:03:35.740774100Z",
+            "updatedAt": "2026-12-26T18:03:35.740774100Z"
+          }
+        },
+        "assignProfessor": {
+          "method": "PUT",
+          "url": "http://localhost:8084/api/subjects/4/professors/3",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "id": 4,
+            "code": "ARCH",
+            "name": "Architecture logicielle",
+            "description": "Microservices, Spring Cloud et communication distribuee",
+            "credits": 4,
+            "departmentId": 1,
+            "departmentName": "Informatique",
+            "professorIds": [
+              3
+            ],
+            "createdAt": "2026-12-26T18:03:35.740774Z",
+            "updatedAt": "2026-12-26T18:03:35.740774Z"
+          }
+        },
+        "createGroup": {
+          "method": "POST",
+          "url": "http://localhost:8084/api/groups",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 4,
+            "name": "L3-INFO-C",
+            "capacity": 25,
+            "classId": 2,
+            "className": "L3 Informatique",
+            "classLevel": "L3",
+            "departmentId": 1,
+            "createdAt": "2026-12-26T18:03:36.217759600Z",
+            "updatedAt": "2026-12-26T18:03:36.217759600Z"
+          }
+        }
+      }
+    },
+    {
+      "step": 8,
+      "title": "Etudiants : creation des profils, des comptes et connexion",
+      "checks": [
+        {
+          "name": "POST http://localhost:8082/api/students (ETU007) -> 201",
+          "ok": true
+        },
+        {
+          "name": "etudiante creee (id 7, groupe 4)",
+          "ok": true
+        },
+        {
+          "name": "profil etudiant complet (ETU007, groupe verifie via Feign academic-service)",
+          "ok": true
+        },
+        {
+          "name": "POST http://localhost:8081/api/auth/users (STUDENT, studentId=7) -> 201",
+          "ok": true
+        },
+        {
+          "name": "compte etudiant cree (id 12, role STUDENT, studentId 7)",
+          "ok": true
+        },
+        {
+          "name": "POST /api/auth/login (ines.laurent@campusflow.com) -> 200",
+          "ok": true
+        },
+        {
+          "name": "jeton etudiant (role STUDENT, studentId 7)",
+          "ok": true
+        },
+        {
+          "name": "POST http://localhost:8082/api/students (ETU008) -> 201 (2e etudiant du groupe 4)",
+          "ok": true
+        },
+        {
+          "name": "POST http://localhost:8081/api/auth/users (STUDENT, studentId=8) -> 201",
+          "ok": true
+        },
+        {
+          "name": "compte etudiant cree (id 13, role STUDENT, studentId 8)",
+          "ok": true
+        },
+        {
+          "name": "POST /api/auth/login (lucas.fontaine@campusflow.com) -> 200",
+          "ok": true
+        },
+        {
+          "name": "jeton etudiant (role STUDENT, studentId 8)",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "createStudent": {
+          "method": "POST",
+          "url": "http://localhost:8082/api/students",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 7,
+            "studentNumber": "ETU007",
+            "firstName": "Ines",
+            "lastName": "Laurent",
+            "email": "ines.laurent@campusflow.com",
+            "phone": "+33 6 22 33 44 55",
+            "dateOfBirth": "2004-05-12",
+            "groupId": 4,
+            "createdAt": "2026-12-26T18:03:36.991481Z",
+            "updatedAt": "2026-12-26T18:03:36.991481Z"
+          }
+        },
+        "createStudentAccount": {
+          "method": "POST",
+          "url": "http://localhost:8081/api/auth/users",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 12,
+            "email": "ines.laurent@campusflow.com",
+            "firstName": "Ines",
+            "lastName": "Laurent",
+            "role": "STUDENT",
+            "studentId": 7,
+            "enabled": true,
+            "createdAt": "2026-12-26T18:03:37.117603900Z",
+            "updatedAt": "2026-12-26T18:03:37.117603900Z"
+          }
+        },
+        "loginInes": {
+          "method": "POST",
+          "url": "http://localhost:8081/api/auth/login",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "token": "eyJ...<tronque>",
+            "tokenType": "Bearer",
+            "expiresIn": 86400000,
+            "userId": 12,
+            "email": "ines.laurent@campusflow.com",
+            "role": "STUDENT",
+            "firstName": "Ines",
+            "lastName": "Laurent",
+            "studentId": 7
+          }
+        },
+        "createSecondStudent": {
+          "method": "POST",
+          "url": "http://localhost:8082/api/students",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 8,
+            "studentNumber": "ETU008",
+            "firstName": "Lucas",
+            "lastName": "Fontaine",
+            "email": "lucas.fontaine@campusflow.com",
+            "phone": "+33 6 33 44 55 66",
+            "dateOfBirth": "2003-11-08",
+            "groupId": 4,
+            "createdAt": "2026-12-26T18:03:37.271648500Z",
+            "updatedAt": "2026-12-26T18:03:37.271648500Z"
+          }
+        },
+        "createSecondStudentAccount": {
+          "method": "POST",
+          "url": "http://localhost:8081/api/auth/users",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 13,
+            "email": "lucas.fontaine@campusflow.com",
+            "firstName": "Lucas",
+            "lastName": "Fontaine",
+            "role": "STUDENT",
+            "studentId": 8,
+            "enabled": true,
+            "createdAt": "2026-12-26T18:03:37.364063100Z",
+            "updatedAt": "2026-12-26T18:03:37.364063100Z"
+          }
+        },
+        "loginLucas": {
+          "method": "POST",
+          "url": "http://localhost:8081/api/auth/login",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "token": "eyJ...<tronque>",
+            "tokenType": "Bearer",
+            "expiresIn": 86400000,
+            "userId": 13,
+            "email": "lucas.fontaine@campusflow.com",
+            "role": "STUDENT",
+            "firstName": "Lucas",
+            "lastName": "Fontaine",
+            "studentId": 8
+          }
+        }
+      }
+    },
+    {
+      "step": 9,
+      "title": "Seance : creation d'une seance pour le professeur 3 et le groupe 4",
+      "checks": [
+        {
+          "name": "POST http://localhost:8084/api/sessions -> 201",
+          "ok": true
+        },
+        {
+          "name": "seance creee (id 5)",
+          "ok": true
+        },
+        {
+          "name": "seance enrichie (matiere ARCH, groupe L3-INFO-C, professeur 3, salle D404, 22/12/2026 08:00-10:00)",
+          "ok": true
+        },
+        {
+          "name": "POST /api/sessions en conflit (meme professeur, meme creneau) -> 409",
+          "ok": true
+        },
+        {
+          "name": "message de conflit explicite",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "createSession": {
+          "method": "POST",
+          "url": "http://localhost:8084/api/sessions",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 5,
+            "title": "Architecture microservices - TP1",
+            "subjectId": 4,
+            "subjectCode": "ARCH",
+            "subjectName": "Architecture logicielle",
+            "groupId": 4,
+            "groupName": "L3-INFO-C",
+            "professorId": 3,
+            "room": "D404",
+            "date": "2026-12-22",
+            "startTime": "08:00:00",
+            "endTime": "10:00:00",
+            "createdAt": "2026-12-26T18:03:37.504943Z",
+            "updatedAt": "2026-12-26T18:03:37.504943Z"
+          }
+        },
+        "sessionConflict": {
+          "method": "POST",
+          "url": "http://localhost:8084/api/sessions",
+          "status": 409,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:37.559884500Z",
+            "status": 409,
+            "error": "Conflict",
+            "message": "Schedule conflict: professor 3 already teaches session 'Architecture microservices - TP1' (id 5) on 2026-12-22 from 08:00 to 10:00",
+            "path": "/api/sessions"
+          }
+        }
+      }
+    },
+    {
+      "step": 10,
+      "title": "Emploi du temps : consultation par groupe et par professeur",
+      "checks": [
+        {
+          "name": "GET http://localhost:8084/api/sessions/timetable?groupId=4&from=2026-12-21&to=2026-12-25 (etudiante) -> 200",
+          "ok": true
+        },
+        {
+          "name": "emploi du temps du groupe 4 : 1 seance le mardi 22/12/2026 (id 5)",
+          "ok": true
+        },
+        {
+          "name": "POST /api/auth/login (claire.moreau@campusflow.com) -> 200",
+          "ok": true
+        },
+        {
+          "name": "jeton professeur (role PROFESSOR, professorId 3)",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8084/api/sessions/timetable?professorId=3&from=2026-12-21&to=2026-12-31 (professeur) -> 200",
+          "ok": true
+        },
+        {
+          "name": "emploi du temps du professeur 3 : 1 seance, groupe non filtre (groupId absent)",
+          "ok": true
+        },
+        {
+          "name": "GET /api/sessions/timetable?groupId=1&from=2026-12-14&to=2026-12-18 -> 200",
+          "ok": true
+        },
+        {
+          "name": "emploi du temps du groupe 1 (seed) : 3 jours chronologiques LUNDI/MERCREDI/VENDREDI",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "timetableGroup": {
+          "method": "GET",
+          "url": "http://localhost:8084/api/sessions/timetable?groupId=4&from=2026-12-21&to=2026-12-25",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "groupId": 4,
+            "groupName": "L3-INFO-C",
+            "from": "2026-12-21",
+            "to": "2026-12-25",
+            "totalSessions": 1,
+            "days": [
+              {
+                "date": "2026-12-22",
+                "dayOfWeek": "TUESDAY",
+                "sessions": [
+                  {
+                    "id": 5,
+                    "title": "Architecture microservices - TP1",
+                    "subjectId": 4,
+                    "subjectCode": "ARCH",
+                    "subjectName": "Architecture logicielle",
+                    "groupId": 4,
+                    "groupName": "L3-INFO-C",
+                    "professorId": 3,
+                    "room": "D404",
+                    "date": "2026-12-22",
+                    "startTime": "08:00:00",
+                    "endTime": "10:00:00",
+                    "createdAt": "2026-12-26T18:03:37.504943Z",
+                    "updatedAt": "2026-12-26T18:03:37.504943Z"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "timetableProfessor": {
+          "method": "GET",
+          "url": "http://localhost:8084/api/sessions/timetable?professorId=3&from=2026-12-21&to=2026-12-31",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "professorId": 3,
+            "from": "2026-12-21",
+            "to": "2026-12-31",
+            "totalSessions": 1,
+            "days": [
+              {
+                "date": "2026-12-22",
+                "dayOfWeek": "TUESDAY",
+                "sessions": [
+                  {
+                    "id": 5,
+                    "title": "Architecture microservices - TP1",
+                    "subjectId": 4,
+                    "subjectCode": "ARCH",
+                    "subjectName": "Architecture logicielle",
+                    "groupId": 4,
+                    "groupName": "L3-INFO-C",
+                    "professorId": 3,
+                    "room": "D404",
+                    "date": "2026-12-22",
+                    "startTime": "08:00:00",
+                    "endTime": "10:00:00",
+                    "createdAt": "2026-12-26T18:03:37.504943Z",
+                    "updatedAt": "2026-12-26T18:03:37.504943Z"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "timetableSeedGroup1": {
+          "method": "GET",
+          "url": "http://localhost:8084/api/sessions/timetable?groupId=1&from=2026-12-14&to=2026-12-18",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "groupId": 1,
+            "groupName": "L2-INFO-A",
+            "from": "2026-12-14",
+            "to": "2026-12-18",
+            "totalSessions": 3,
+            "days": [
+              {
+                "date": "2026-12-14",
+                "dayOfWeek": "MONDAY",
+                "sessions": [
+                  {
+                    "id": 1,
+                    "title": "Seance 1 - Spring Boot Fundamentals",
+                    "subjectId": 1,
+                    "subjectCode": "SPRING",
+                    "subjectName": "Java EE & Spring Boot",
+                    "groupId": 1,
+                    "groupName": "L2-INFO-A",
+                    "professorId": 1,
+                    "room": "A101",
+                    "date": "2026-12-14",
+                    "startTime": "08:00:00",
+                    "endTime": "10:00:00",
+                    "createdAt": "2026-12-26T18:00:51.034218Z",
+                    "updatedAt": "2026-12-26T18:00:51.034218Z"
+                  }
+                ]
+              },
+              {
+                "date": "2026-12-16",
+                "dayOfWeek": "WEDNESDAY",
+                "sessions": [
+                  {
+                    "id": 2,
+                    "title": "Seance 2 - Spring Data JPA",
+                    "subjectId": 1,
+                    "subjectCode": "SPRING",
+                    "subjectName": "Java EE & Spring Boot",
+                    "groupId": 1,
+                    "groupName": "L2-INFO-A",
+                    "professorId": 1,
+                    "room": "A101",
+                    "date": "2026-12-16",
+                    "startTime": "08:00:00",
+                    "endTime": "10:00:00",
+                    "createdAt": "2026-12-26T18:00:51.055324Z",
+                    "updatedAt": "2026-12-26T18:00:51.055324Z"
+                  }
+                ]
+              },
+              {
+                "date": "2026-12-18",
+                "dayOfWeek": "FRIDAY",
+                "sessions": [
+                  {
+                    "id": 4,
+                    "title": "Seance 1 - Reseaux et Securite",
+                    "subjectId": 3,
+                    "subjectCode": "RES",
+                    "subjectName": "Reseaux et Securite",
+                    "groupId": 1,
+                    "groupName": "L2-INFO-A",
+                    "professorId": 1,
+                    "room": "C303",
+                    "date": "2026-12-18",
+                    "startTime": "14:00:00",
+                    "endTime": "16:00:00",
+                    "createdAt": "2026-12-26T18:00:51.079990Z",
+                    "updatedAt": "2026-12-26T18:00:51.079990Z"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": 11,
+      "title": "Presence : le professeur de la seance enregistre PRESENT",
+      "checks": [
+        {
+          "name": "POST http://localhost:8085/api/attendance -> 201",
+          "ok": true
+        },
+        {
+          "name": "presence creee (id 12)",
+          "ok": true
+        },
+        {
+          "name": "snapshot complet (student 7, session 5, matiere 4, groupe 4, 22/12/2026, PRESENT, recordedBy 3)",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8085/api/attendance/12 (professeur de la seance) -> 200",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8082/api/students/7 -> 200 (profil utilise par attendance-service via Feign)",
+          "ok": true
+        },
+        {
+          "name": "l'etudiante 7 appartient bien au groupe 4 de la seance (student-service)",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8084/api/sessions/5 -> 200 (seance utilisee par attendance-service via Feign)",
+          "ok": true
+        },
+        {
+          "name": "la seance 5 appartient au professeur 3 / groupe 4 / matiere 4 (academic-service)",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "createAttendancePresent": {
+          "method": "POST",
+          "url": "http://localhost:8085/api/attendance",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 12,
+            "studentId": 7,
+            "sessionId": 5,
+            "subjectId": 4,
+            "groupId": 4,
+            "sessionDate": "2026-12-22",
+            "status": "PRESENT",
+            "note": "Presente et a l'heure",
+            "recordedBy": 3,
+            "createdAt": "2026-12-26T18:03:38.545678100Z",
+            "updatedAt": "2026-12-26T18:03:38.545678100Z"
+          }
+        }
+      }
+    },
+    {
+      "step": 12,
+      "title": "Regles metier et communication synchrone (OpenFeign)",
+      "checks": [
+        {
+          "name": "POST /api/auth/login (sophie.martin@campusflow.com) -> 200",
+          "ok": true
+        },
+        {
+          "name": "professeur 1 sur la seance du professeur 3 -> 403",
+          "ok": true
+        },
+        {
+          "name": "message : le professeur n'est pas affecte a la seance",
+          "ok": true
+        },
+        {
+          "name": "etudiante 1 (groupe 1) dans la seance du groupe 4 -> 400",
+          "ok": true
+        },
+        {
+          "name": "message construit avec le nom recupere aupres de student-service (Feign) : \"Student Alice Dupont (id 1) does not belong to the group of session 5\"",
+          "ok": true
+        },
+        {
+          "name": "etudiant 999 inexistant -> 404 (erreur 404 de student-service propagee par Feign)",
+          "ok": true
+        },
+        {
+          "name": "message : Student not found with id 999",
+          "ok": true
+        },
+        {
+          "name": "doublon (etudiante 7 + seance 5 deja enregistres) -> 409",
+          "ok": true
+        },
+        {
+          "name": "message : Attendance already recorded for student 7 and session 5",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "attendanceOtherProfessorForbidden": {
+          "method": "POST",
+          "url": "http://localhost:8085/api/attendance",
+          "status": 403,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:38.798715100Z",
+            "status": 403,
+            "error": "Forbidden",
+            "message": "Professor 1 is not authorized to record attendance for session 5",
+            "path": "/api/attendance"
+          }
+        },
+        "attendanceWrongGroup": {
+          "method": "POST",
+          "url": "http://localhost:8085/api/attendance",
+          "status": 400,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:38.836579200Z",
+            "status": 400,
+            "error": "Bad Request",
+            "message": "Student Alice Dupont (id 1) does not belong to the group of session 5",
+            "path": "/api/attendance"
+          }
+        },
+        "attendanceUnknownStudent": {
+          "method": "POST",
+          "url": "http://localhost:8085/api/attendance",
+          "status": 404,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:38.887601200Z",
+            "status": 404,
+            "error": "Not Found",
+            "message": "Student not found with id 999",
+            "path": "/api/attendance"
+          }
+        },
+        "attendanceDuplicate": {
+          "method": "POST",
+          "url": "http://localhost:8085/api/attendance",
+          "status": 409,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:38.927099300Z",
+            "status": 409,
+            "error": "Conflict",
+            "message": "Attendance already recorded for student 7 and session 5",
+            "path": "/api/attendance"
+          }
+        }
+      }
+    },
+    {
+      "step": 13,
+      "title": "Absence : le professeur enregistre ABSENT pour le second etudiant et l'evenement est publie",
+      "checks": [
+        {
+          "name": "POST http://localhost:8085/api/attendance (ABSENT, etudiant 8) -> 201",
+          "ok": true
+        },
+        {
+          "name": "absence creee (id 13)",
+          "ok": true
+        },
+        {
+          "name": "statut ABSENT enregistre",
+          "ok": true
+        },
+        {
+          "name": "absence rattachee a l'etudiant 8 / seance 5 / groupe 4 / 22-12-2026 (recordedBy 3)",
+          "ok": true
+        },
+        {
+          "name": "le message attendance.created est publie sur RabbitMQ et acquitte par le consommateur (ack +1)",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "createAttendanceAbsent": {
+          "method": "POST",
+          "url": "http://localhost:8085/api/attendance",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 13,
+            "studentId": 8,
+            "sessionId": 5,
+            "subjectId": 4,
+            "groupId": 4,
+            "sessionDate": "2026-12-22",
+            "status": "ABSENT",
+            "note": "Absence non signalee",
+            "recordedBy": 3,
+            "createdAt": "2026-12-26T18:03:38.991813800Z",
+            "updatedAt": "2026-12-26T18:03:38.991813800Z"
+          }
+        },
+        "queueAck": {
+          "before": 10,
+          "after": 11
+        }
+      }
+    },
+    {
+      "step": 14,
+      "title": "RabbitMQ : exchange, files, routing keys, DLQ et message non traite",
+      "checks": [
+        {
+          "name": "GET http://localhost:15672/api/exchanges/%2F/campusflow.events -> 200",
+          "ok": true
+        },
+        {
+          "name": "exchange topic durable campusflow.events",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:15672/api/exchanges/%2F/campusflow.dlx -> 200",
+          "ok": true
+        },
+        {
+          "name": "exchange topic durable campusflow.dlx (dead-letter)",
+          "ok": true
+        },
+        {
+          "name": "notification.attendance.queue : durable, 1 consommateur, renvoi vers notification.attendance.dlq (x-dead-letter-exchange=campusflow.dlx)",
+          "ok": true
+        },
+        {
+          "name": "DLQ notification.attendance.dlq declaree",
+          "ok": true
+        },
+        {
+          "name": "notification.attendance-status.queue : durable, 1 consommateur, renvoi vers notification.attendance-status.dlq (x-dead-letter-exchange=campusflow.dlx)",
+          "ok": true
+        },
+        {
+          "name": "DLQ notification.attendance-status.dlq declaree",
+          "ok": true
+        },
+        {
+          "name": "notification.justification.queue : durable, 1 consommateur, renvoi vers notification.justification.dlq (x-dead-letter-exchange=campusflow.dlx)",
+          "ok": true
+        },
+        {
+          "name": "DLQ notification.justification.dlq declaree",
+          "ok": true
+        },
+        {
+          "name": "binding campusflow.events --[attendance.created]--> notification.attendance.queue",
+          "ok": true
+        },
+        {
+          "name": "binding campusflow.events --[attendance.status.changed]--> notification.attendance-status.queue",
+          "ok": true
+        },
+        {
+          "name": "binding campusflow.events --[justification.decided]--> notification.justification.queue",
+          "ok": true
+        },
+        {
+          "name": "DLQ notification.attendance.dlq vide avant le test",
+          "ok": true
+        },
+        {
+          "name": "publication d'un message invalide sur attendance.created (routed=true)",
+          "ok": true
+        },
+        {
+          "name": "apres les tentatives de retry (3), le message non traite est route vers notification.attendance.dlq",
+          "ok": true
+        },
+        {
+          "name": "le message en DLQ porte l'en-tete x-death (raison rejected, routing-key attendance.created, file d'origine)",
+          "ok": true
+        },
+        {
+          "name": "le payload DLQ est bien le message invalide publie",
+          "ok": true
+        },
+        {
+          "name": "DLQ vide apres consommation du message (ackmode ack_requeue_false)",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "rabbitExchange": {
+          "status": 200,
+          "body": {
+            "name": "campusflow.events",
+            "type": "topic",
+            "durable": true,
+            "auto_delete": false
+          }
+        },
+        "rabbitDlx": {
+          "status": 200,
+          "body": {
+            "name": "campusflow.dlx",
+            "type": "topic",
+            "durable": true
+          }
+        },
+        "rabbitQueues": {
+          "status": 200,
+          "body": [
+            {
+              "name": "notification.attendance-status.dlq",
+              "durable": true,
+              "consumers": 0,
+              "messages": 0,
+              "messages_ready": 0,
+              "arguments": {
+                "x-queue-type": "classic"
+              }
+            },
+            {
+              "name": "notification.attendance-status.queue",
+              "durable": true,
+              "consumers": 1,
+              "messages": 0,
+              "messages_ready": 0,
+              "arguments": {
+                "x-dead-letter-exchange": "campusflow.dlx",
+                "x-dead-letter-routing-key": "notification.attendance-status.dlq",
+                "x-queue-type": "classic"
+              }
+            },
+            {
+              "name": "notification.attendance.dlq",
+              "durable": true,
+              "consumers": 0,
+              "messages": 0,
+              "messages_ready": 0,
+              "arguments": {
+                "x-queue-type": "classic"
+              }
+            },
+            {
+              "name": "notification.attendance.queue",
+              "durable": true,
+              "consumers": 1,
+              "messages": 0,
+              "messages_ready": 0,
+              "arguments": {
+                "x-dead-letter-exchange": "campusflow.dlx",
+                "x-dead-letter-routing-key": "notification.attendance.dlq",
+                "x-queue-type": "classic"
+              }
+            },
+            {
+              "name": "notification.justification.dlq",
+              "durable": true,
+              "consumers": 0,
+              "messages": 0,
+              "messages_ready": 0,
+              "arguments": {
+                "x-queue-type": "classic"
+              }
+            },
+            {
+              "name": "notification.justification.queue",
+              "durable": true,
+              "consumers": 1,
+              "messages": 0,
+              "messages_ready": 0,
+              "arguments": {
+                "x-dead-letter-exchange": "campusflow.dlx",
+                "x-dead-letter-routing-key": "notification.justification.dlq",
+                "x-queue-type": "classic"
+              }
+            }
+          ]
+        },
+        "rabbitBindings": {
+          "status": 200,
+          "body": [
+            {
+              "source": "campusflow.dlx",
+              "destination": "notification.attendance-status.dlq",
+              "destination_type": "queue",
+              "routing_key": "notification.attendance-status.dlq"
+            },
+            {
+              "source": "campusflow.dlx",
+              "destination": "notification.attendance.dlq",
+              "destination_type": "queue",
+              "routing_key": "notification.attendance.dlq"
+            },
+            {
+              "source": "campusflow.dlx",
+              "destination": "notification.justification.dlq",
+              "destination_type": "queue",
+              "routing_key": "notification.justification.dlq"
+            },
+            {
+              "source": "campusflow.events",
+              "destination": "notification.attendance-status.queue",
+              "destination_type": "queue",
+              "routing_key": "attendance.status.changed"
+            },
+            {
+              "source": "campusflow.events",
+              "destination": "notification.attendance.queue",
+              "destination_type": "queue",
+              "routing_key": "attendance.created"
+            },
+            {
+              "source": "campusflow.events",
+              "destination": "notification.justification.queue",
+              "destination_type": "queue",
+              "routing_key": "justification.decided"
+            }
+          ]
+        },
+        "rabbitDlqAfterInvalid": {
+          "status": 200,
+          "data": {
+            "name": "notification.attendance.dlq",
+            "messages": 1,
+            "messages_ready": 1,
+            "consumers": 0
+          }
+        },
+        "rabbitDlqMessage": {
+          "payload": "ceci-n-est-pas-un-evenement-json",
+          "properties": {
+            "content_type": "application/json",
+            "headers": {
+              "x-death": [
+                {
+                  "count": 1,
+                  "exchange": "campusflow.events",
+                  "queue": "notification.attendance.queue",
+                  "reason": "rejected",
+                  "routing-keys": [
+                    "attendance.created"
+                  ],
+                  "time": 1798308226
+                }
+              ],
+              "x-first-death-exchange": "campusflow.events",
+              "x-first-death-queue": "notification.attendance.queue",
+              "x-first-death-reason": "rejected",
+              "x-last-death-exchange": "campusflow.events",
+              "x-last-death-queue": "notification.attendance.queue",
+              "x-last-death-reason": "rejected"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 15,
+      "title": "Notification reelle : creation asynchrone et consultation REST",
+      "checks": [
+        {
+          "name": "GET http://localhost:8087/api/notifications/my (etudiant 8, Lucas Fontaine) -> 200",
+          "ok": true
+        },
+        {
+          "name": "notification ABSENCE_RECORDED creee par notification-service (pas un log console) et persistee en base",
+          "ok": true
+        },
+        {
+          "name": "contenu exact : titre \"Absence enregistrée\", message avec etudiant, seance et date, non lue",
+          "ok": true
+        },
+        {
+          "name": "cle d'idempotence : eventId de l'evenement avec suffixe :STUDENT",
+          "ok": true
+        },
+        {
+          "name": "l'autre etudiante (Ines, presente) ne recoit aucune notification",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8087/api/notifications (ADMIN) -> 200",
+          "ok": true
+        },
+        {
+          "name": "alerte de seuil ABSENCE_THRESHOLD_EXCEEDED creee pour les administrateurs (1 absence / 1 seance = 100 % > 25 %)",
+          "ok": true
+        },
+        {
+          "name": "contenu exact de l'alerte : \"L'étudiant Lucas Fontaine (id 8) a un taux d'absence injustifiée de 100.0% (seuil autorisé : 25.0%).\"",
+          "ok": true
+        },
+        {
+          "name": "meme evenement de base que la notification etudiante (suffixe :ADMIN)",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8087/api/notifications?studentId=8 (ADMIN inspecte un etudiant) -> 200",
+          "ok": true
+        },
+        {
+          "name": "l'admin retrouve la notification de l'etudiant 8",
+          "ok": true
+        },
+        {
+          "name": "GET /api/notifications/unread-count (Lucas) -> 1 non lue",
+          "ok": true
+        },
+        {
+          "name": "GET /api/notifications/unread-count (admin) -> 3 non lues (2 du seed + alerte de seuil)",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "studentNotificationsAfterAbsence": {
+          "method": "GET",
+          "url": "http://localhost:8087/api/notifications/my",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "id": 7,
+              "recipientRole": "STUDENT",
+              "studentId": 8,
+              "type": "ABSENCE_RECORDED",
+              "title": "Absence enregistrée",
+              "message": "Une absence a été enregistrée pour Lucas Fontaine lors de la séance 'Architecture microservices - TP1' du 2026-12-22.",
+              "read": false,
+              "createdAt": "2026-12-26T18:03:39.238643Z",
+              "eventId": "9ecad879-fdbb-4d83-9124-cd20af81fa84:STUDENT"
+            }
+          ]
+        },
+        "adminNotificationsAfterAbsence": {
+          "method": "GET",
+          "url": "http://localhost:8087/api/notifications",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "id": 8,
+              "recipientRole": "ADMIN",
+              "type": "ABSENCE_THRESHOLD_EXCEEDED",
+              "title": "Seuil d'absence dépassé",
+              "message": "L'étudiant Lucas Fontaine (id 8) a un taux d'absence injustifiée de 100.0% (seuil autorisé : 25.0%).",
+              "read": false,
+              "createdAt": "2026-12-26T18:03:39.247366Z",
+              "eventId": "9ecad879-fdbb-4d83-9124-cd20af81fa84:ADMIN"
+            },
+            {
+              "id": 2,
+              "recipientRole": "ADMIN",
+              "type": "ABSENCE_THRESHOLD_EXCEEDED",
+              "title": "Seuil d'absence dépassé",
+              "message": "L'étudiant Lea Bernard (id 5) a un taux d'absence injustifiée de 100.0% (seuil autorisé : 25.0%).",
+              "read": false,
+              "createdAt": "2026-12-26T18:02:23.411957Z"
+            },
+            {
+              "id": 1,
+              "recipientRole": "ADMIN",
+              "type": "ABSENCE_THRESHOLD_EXCEEDED",
+              "title": "Seuil d'absence dépassé",
+              "message": "L'étudiant Yassine Benali (id 2) a un taux d'absence injustifiée de 100.0% (seuil autorisé : 25.0%).",
+              "read": false,
+              "createdAt": "2026-12-26T18:02:23.338318Z"
+            }
+          ]
+        },
+        "adminInspectStudentNotifications": {
+          "method": "GET",
+          "url": "http://localhost:8087/api/notifications?studentId=8",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "id": 7,
+              "recipientRole": "STUDENT",
+              "studentId": 8,
+              "type": "ABSENCE_RECORDED",
+              "title": "Absence enregistrée",
+              "message": "Une absence a été enregistrée pour Lucas Fontaine lors de la séance 'Architecture microservices - TP1' du 2026-12-22.",
+              "read": false,
+              "createdAt": "2026-12-26T18:03:39.238643Z",
+              "eventId": "9ecad879-fdbb-4d83-9124-cd20af81fa84:STUDENT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 16,
+      "title": "Justificatif : depot par l'etudiant pour sa propre absence",
+      "checks": [
+        {
+          "name": "POST http://localhost:8086/api/justifications (multipart) -> 201",
+          "ok": true
+        },
+        {
+          "name": "justificatif cree (id 3, PENDING, absence 13, etudiant 8)",
+          "ok": true
+        },
+        {
+          "name": "metadonnees du fichier (certificat.pdf, application/pdf, taille reelle)",
+          "ok": true
+        },
+        {
+          "name": "second depot PENDING pour la meme absence -> 409",
+          "ok": true
+        },
+        {
+          "name": "message : A justification is already pending for attendance 13",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8086/api/justifications/3/file (proprietaire) -> 200 application/pdf",
+          "ok": true
+        },
+        {
+          "name": "contenu du fichier identique au PDF envoye",
+          "ok": true
+        },
+        {
+          "name": "GET /api/justifications/3/history -> 200 (1 evenement SUBMITTED)",
+          "ok": true
+        },
+        {
+          "name": "POST /api/auth/login (alice.dupont@campusflow.com) -> 200",
+          "ok": true
+        },
+        {
+          "name": "une autre etudiante (Alice) lit le justificatif 3 -> 403",
+          "ok": true
+        },
+        {
+          "name": "message : A student can only consult their own justifications",
+          "ok": true
+        },
+        {
+          "name": "Alice deposant pour l'absence de Lucas -> 403",
+          "ok": true
+        },
+        {
+          "name": "refus 403 renvoye par attendance-service lors de la verification Feign de l'absence (lecture d'une presence d'un autre etudiant)",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8086/api/justifications?status=PENDING (ADMIN) -> 200 (dossiers 2 et 3)",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "submitJustification": {
+          "method": "POST",
+          "url": "http://localhost:8086/api/justifications",
+          "status": 201,
+          "contentType": "application/json",
+          "body": {
+            "id": 3,
+            "attendanceId": 13,
+            "studentId": 8,
+            "reason": "Rendez-vous medical",
+            "fileName": "certificat.pdf",
+            "contentType": "application/pdf",
+            "fileSize": 97,
+            "status": "PENDING",
+            "createdAt": "2026-12-26T18:03:58.205730200Z",
+            "updatedAt": "2026-12-26T18:03:58.205730200Z"
+          }
+        },
+        "justificationDuplicate": {
+          "method": "POST",
+          "url": "http://localhost:8086/api/justifications",
+          "status": 409,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:58.267763300Z",
+            "status": 409,
+            "error": "Conflict",
+            "message": "A justification is already pending for attendance 13",
+            "path": "/api/justifications"
+          }
+        },
+        "justificationHistorySubmitted": {
+          "method": "GET",
+          "url": "http://localhost:8086/api/justifications/3/history",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "id": 4,
+              "justificationId": 3,
+              "action": "SUBMITTED",
+              "performedBy": 13,
+              "comment": "Justificatif soumis : Rendez-vous medical",
+              "createdAt": "2026-12-26T18:03:58.208739Z"
+            }
+          ]
+        },
+        "justificationOtherStudentForbidden": {
+          "method": "GET",
+          "url": "http://localhost:8086/api/justifications/3",
+          "status": 403,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:58.434303500Z",
+            "status": 403,
+            "error": "Forbidden",
+            "message": "A student can only consult their own justifications",
+            "path": "/api/justifications/3"
+          }
+        },
+        "justificationOtherAttendanceForbidden": {
+          "method": "POST",
+          "url": "http://localhost:8086/api/justifications",
+          "status": 403,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:58.466934700Z",
+            "status": 403,
+            "error": "Forbidden",
+            "message": "A student can only consult their own attendance records",
+            "path": "/api/justifications"
+          }
+        },
+        "justificationsPending": {
+          "method": "GET",
+          "url": "http://localhost:8086/api/justifications?status=PENDING",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "id": 3,
+              "attendanceId": 13,
+              "studentId": 8,
+              "reason": "Rendez-vous medical",
+              "fileName": "certificat.pdf",
+              "contentType": "application/pdf",
+              "fileSize": 97,
+              "status": "PENDING",
+              "createdAt": "2026-12-26T18:03:58.205730Z",
+              "updatedAt": "2026-12-26T18:03:58.205730Z"
+            },
+            {
+              "id": 2,
+              "attendanceId": 8,
+              "studentId": 5,
+              "reason": "Convocation administrative transmise par courrier",
+              "fileName": "convocation.png",
+              "contentType": "image/png",
+              "fileSize": 68,
+              "status": "PENDING",
+              "createdAt": "2026-12-26T18:01:56.551035Z",
+              "updatedAt": "2026-12-26T18:01:56.551035Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 17,
+      "title": "Decision ADMIN : rejet motive du dossier 2, approbation du dossier 3",
+      "checks": [
+        {
+          "name": "PUT http://localhost:8086/api/justifications/2/reject sans motif -> 400",
+          "ok": true
+        },
+        {
+          "name": "erreur de validation sur rejectionReason",
+          "ok": true
+        },
+        {
+          "name": "PUT http://localhost:8086/api/justifications/2/reject (motif fourni) -> 200",
+          "ok": true
+        },
+        {
+          "name": "dossier 2 REJECTED, motif et evaluateur enregistres",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8085/api/attendance/8 -> 200 : l'absence reste ABSENT apres rejet",
+          "ok": true
+        },
+        {
+          "name": "POST /api/auth/login (lea.bernard@campusflow.com) -> 200",
+          "ok": true
+        },
+        {
+          "name": "notification JUSTIFICATION_REJECTED recue par Lea (via RabbitMQ)",
+          "ok": true
+        },
+        {
+          "name": "contenu exact du rejet : titre \"Justificatif rejete\", motif inclus",
+          "ok": true
+        },
+        {
+          "name": "eventId de l'evenement justification.decided (sans suffixe)",
+          "ok": true
+        },
+        {
+          "name": "PUT /api/justifications/2/approve sur un dossier deja traite -> 409",
+          "ok": true
+        },
+        {
+          "name": "message : Justification 2 has already been processed (status: REJECTED)",
+          "ok": true
+        },
+        {
+          "name": "PUT http://localhost:8086/api/justifications/3/approve (ADMIN) -> 200",
+          "ok": true
+        },
+        {
+          "name": "dossier 3 APPROVED par l'admin 1",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8085/api/attendance/13 -> 200 : EXCUSED et justificationId 3 (mis a jour via Feign)",
+          "ok": true
+        },
+        {
+          "name": "historique du dossier 3 : SUBMITTED puis APPROVED",
+          "ok": true
+        },
+        {
+          "name": "notification JUSTIFICATION_APPROVED recue par Lucas (via RabbitMQ)",
+          "ok": true
+        },
+        {
+          "name": "contenu exact de l'approbation : titre \"Justificatif approuvé\", absence marquée EXCUSED",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "rejectWithoutReason": {
+          "method": "PUT",
+          "url": "http://localhost:8086/api/justifications/2/reject",
+          "status": 400,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:58.545706Z",
+            "status": 400,
+            "error": "Bad Request",
+            "message": "Validation failed for one or more fields",
+            "path": "/api/justifications/2/reject",
+            "fieldErrors": {
+              "rejectionReason": "rejectionReason is required when rejecting a justification"
+            }
+          }
+        },
+        "rejectJustification2": {
+          "method": "PUT",
+          "url": "http://localhost:8086/api/justifications/2/reject",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "id": 2,
+            "attendanceId": 8,
+            "studentId": 5,
+            "reason": "Convocation administrative transmise par courrier",
+            "fileName": "convocation.png",
+            "contentType": "image/png",
+            "fileSize": 68,
+            "status": "REJECTED",
+            "reviewedBy": 1,
+            "reviewedAt": "2026-12-26T18:03:58.561319800Z",
+            "rejectionReason": "Certificat non conforme",
+            "createdAt": "2026-12-26T18:01:56.551035Z",
+            "updatedAt": "2026-12-26T18:01:56.551035Z"
+          }
+        },
+        "leaNotificationsAfterReject": {
+          "method": "GET",
+          "url": "http://localhost:8087/api/notifications/my",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "id": 9,
+              "recipientRole": "STUDENT",
+              "studentId": 5,
+              "type": "JUSTIFICATION_REJECTED",
+              "title": "Justificatif rejeté",
+              "message": "Votre justificatif n°2 a été rejeté. Motif : Certificat non conforme",
+              "read": false,
+              "createdAt": "2026-12-26T18:03:58.638347Z",
+              "eventId": "f466aff7-225a-4a3d-bab1-0b2410367876"
+            },
+            {
+              "id": 6,
+              "recipientRole": "STUDENT",
+              "studentId": 5,
+              "type": "ABSENCE_RECORDED",
+              "title": "Absence enregistrée",
+              "message": "Une absence a été enregistrée pour Lea Bernard lors de la séance 'Seance 1 - Bases de donnees avancees' du 2026-12-15.",
+              "read": false,
+              "createdAt": "2026-12-26T18:02:23.435686Z"
+            }
+          ]
+        },
+        "approveAlreadyProcessed": {
+          "method": "PUT",
+          "url": "http://localhost:8086/api/justifications/2/approve",
+          "status": 409,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:03:58.745813900Z",
+            "status": 409,
+            "error": "Conflict",
+            "message": "Justification 2 has already been processed (status: REJECTED)",
+            "path": "/api/justifications/2/approve"
+          }
+        },
+        "approveJustification3": {
+          "method": "PUT",
+          "url": "http://localhost:8086/api/justifications/3/approve",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "id": 3,
+            "attendanceId": 13,
+            "studentId": 8,
+            "reason": "Rendez-vous medical",
+            "fileName": "certificat.pdf",
+            "contentType": "application/pdf",
+            "fileSize": 97,
+            "status": "APPROVED",
+            "reviewedBy": 1,
+            "reviewedAt": "2026-12-26T18:03:58.793075700Z",
+            "createdAt": "2026-12-26T18:03:58.205730Z",
+            "updatedAt": "2026-12-26T18:03:58.205730Z"
+          }
+        },
+        "attendance13Excused": {
+          "method": "GET",
+          "url": "http://localhost:8085/api/attendance/13",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "id": 13,
+            "studentId": 8,
+            "sessionId": 5,
+            "subjectId": 4,
+            "groupId": 4,
+            "sessionDate": "2026-12-22",
+            "status": "EXCUSED",
+            "note": "Absence non signalee",
+            "recordedBy": 3,
+            "justificationId": 3,
+            "createdAt": "2026-12-26T18:03:38.991814Z",
+            "updatedAt": "2026-12-26T18:03:58.776174Z"
+          }
+        },
+        "justificationHistoryApproved": {
+          "method": "GET",
+          "url": "http://localhost:8086/api/justifications/3/history",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "id": 4,
+              "justificationId": 3,
+              "action": "SUBMITTED",
+              "performedBy": 13,
+              "comment": "Justificatif soumis : Rendez-vous medical",
+              "createdAt": "2026-12-26T18:03:58.208739Z"
+            },
+            {
+              "id": 6,
+              "justificationId": 3,
+              "action": "APPROVED",
+              "performedBy": 1,
+              "comment": "Justification approuvée, absence marquée comme justifiée (EXCUSED)",
+              "createdAt": "2026-12-26T18:03:58.794075Z"
+            }
+          ]
+        },
+        "lucasNotificationsAfterApproval": {
+          "method": "GET",
+          "url": "http://localhost:8087/api/notifications/my",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "id": 10,
+              "recipientRole": "STUDENT",
+              "studentId": 8,
+              "type": "JUSTIFICATION_APPROVED",
+              "title": "Justificatif approuvé",
+              "message": "Votre justificatif n°3 a été approuvé. L'absence correspondante a été marquée comme justifiée (EXCUSED).",
+              "read": false,
+              "createdAt": "2026-12-26T18:03:58.811180Z",
+              "eventId": "5e267de5-5446-4465-9f1e-3e1776738a28"
+            },
+            {
+              "id": 7,
+              "recipientRole": "STUDENT",
+              "studentId": 8,
+              "type": "ABSENCE_RECORDED",
+              "title": "Absence enregistrée",
+              "message": "Une absence a été enregistrée pour Lucas Fontaine lors de la séance 'Architecture microservices - TP1' du 2026-12-22.",
+              "read": false,
+              "createdAt": "2026-12-26T18:03:39.238643Z",
+              "eventId": "9ecad879-fdbb-4d83-9124-cd20af81fa84:STUDENT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 18,
+      "title": "Suivi des statuts, notifications lues et statistiques de l'etudiant",
+      "checks": [
+        {
+          "name": "GET http://localhost:8085/api/attendance/student/8/stats (etudiant) -> 200",
+          "ok": true
+        },
+        {
+          "name": "statistiques Lucas : 1 seance, 1 EXCUSED, 0 absence injustifiee, atRisk=false (EXCUSED exclu du taux)",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8085/api/attendance/student/8 -> 200 (1 enregistrement : id 13 EXCUSED, justificationId 3)",
+          "ok": true
+        },
+        {
+          "name": "GET /api/notifications/unread-count (Lucas) -> 2 non lues (absence + approbation)",
+          "ok": true
+        },
+        {
+          "name": "PUT http://localhost:8087/api/notifications/7/read -> 200 (notification marquee lue)",
+          "ok": true
+        },
+        {
+          "name": "readAt renseigne",
+          "ok": true
+        },
+        {
+          "name": "GET /api/notifications/unread-count (Lucas) -> 1 non lue",
+          "ok": true
+        },
+        {
+          "name": "marquage lu idempotent (2e appel) -> 200, toujours lue",
+          "ok": true
+        },
+        {
+          "name": "Lea conserve ses notifications non lues (dont JUSTIFICATION_REJECTED)",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "lucasStatsAfterApproval": {
+          "method": "GET",
+          "url": "http://localhost:8085/api/attendance/student/8/stats",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "studentId": 8,
+            "totalSessions": 1,
+            "present": 0,
+            "late": 0,
+            "absent": 0,
+            "excused": 1,
+            "presenceRate": 0,
+            "absenceRate": 0,
+            "justifiedAbsenceRate": 100,
+            "thresholdPercent": 25,
+            "atRisk": false
+          }
+        },
+        "lucasAttendanceHistory": {
+          "method": "GET",
+          "url": "http://localhost:8085/api/attendance/student/8",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "id": 13,
+              "studentId": 8,
+              "sessionId": 5,
+              "subjectId": 4,
+              "groupId": 4,
+              "sessionDate": "2026-12-22",
+              "status": "EXCUSED",
+              "note": "Absence non signalee",
+              "recordedBy": 3,
+              "justificationId": 3,
+              "createdAt": "2026-12-26T18:03:38.991814Z",
+              "updatedAt": "2026-12-26T18:03:58.776174Z"
+            }
+          ]
+        },
+        "markNotificationRead": {
+          "method": "PUT",
+          "url": "http://localhost:8087/api/notifications/7/read",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "id": 7,
+            "recipientRole": "STUDENT",
+            "studentId": 8,
+            "type": "ABSENCE_RECORDED",
+            "title": "Absence enregistrée",
+            "message": "Une absence a été enregistrée pour Lucas Fontaine lors de la séance 'Architecture microservices - TP1' du 2026-12-22.",
+            "read": true,
+            "createdAt": "2026-12-26T18:03:39.238643Z",
+            "readAt": "2026-12-26T18:03:58.904104300Z",
+            "eventId": "9ecad879-fdbb-4d83-9124-cd20af81fa84:STUDENT"
+          }
+        },
+        "notificationsAfterRead": {
+          "method": "GET",
+          "url": "http://localhost:8087/api/notifications/my",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "id": 10,
+              "recipientRole": "STUDENT",
+              "studentId": 8,
+              "type": "JUSTIFICATION_APPROVED",
+              "title": "Justificatif approuvé",
+              "message": "Votre justificatif n°3 a été approuvé. L'absence correspondante a été marquée comme justifiée (EXCUSED).",
+              "read": false,
+              "createdAt": "2026-12-26T18:03:58.811180Z",
+              "eventId": "5e267de5-5446-4465-9f1e-3e1776738a28"
+            },
+            {
+              "id": 7,
+              "recipientRole": "STUDENT",
+              "studentId": 8,
+              "type": "ABSENCE_RECORDED",
+              "title": "Absence enregistrée",
+              "message": "Une absence a été enregistrée pour Lucas Fontaine lors de la séance 'Architecture microservices - TP1' du 2026-12-22.",
+              "read": true,
+              "createdAt": "2026-12-26T18:03:39.238643Z",
+              "readAt": "2026-12-26T18:03:58.904104Z",
+              "eventId": "9ecad879-fdbb-4d83-9124-cd20af81fa84:STUDENT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 19,
+      "title": "Statistiques et rapports a partir des donnees reelles",
+      "checks": [
+        {
+          "name": "GET http://localhost:8085/api/attendance/stats/summary (ADMIN) -> 200",
+          "ok": true
+        },
+        {
+          "name": "resume global : 13 enregistrements, 6 PRESENT, 1 LATE, 4 ABSENT, 2 EXCUSED, taux 53.85 / 30.77 / 15.38, seuil 25",
+          "ok": true
+        },
+        {
+          "name": "GET /api/attendance/stats/summary?from=2026-12-22&to=2026-12-22 -> 200",
+          "ok": true
+        },
+        {
+          "name": "resume du 22/12/2026 : 2 enregistrements, 1 PRESENT, 1 EXCUSED, 0 ABSENT, 50 % de presence, 0 % d'absence injustifiee",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8085/api/attendance/stats/by-group -> 200 (3 groupes)",
+          "ok": true
+        },
+        {
+          "name": "groupe 1 : 9 enregistrements ; groupe 2 : 2 ; nouveau groupe 4 : 2 (1 PRESENT, 1 EXCUSED, 0 ABSENT, 50 % de presence)",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8085/api/attendance/stats/at-risk -> 200",
+          "ok": true
+        },
+        {
+          "name": "etudiants au-dessus du seuil : Yassine Benali (2) et Lea Bernard (5) uniquement — Lucas (absence justifiee) et Ines (aucune absence) n'y figurent pas",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8088/api/reports/summary (ADMIN) -> 200",
+          "ok": true
+        },
+        {
+          "name": "rapport global : totaux 13, 2 etudiants a risque, 3 groupes, 4 matieres",
+          "ok": true
+        },
+        {
+          "name": "groupe 4 enrichi via Feign (academic-service + student-service) : L3-INFO-C, L3 Informatique, 2 etudiants, 2 enregistrements",
+          "ok": true
+        },
+        {
+          "name": "matiere 4 enrichie (ARCH, Architecture logicielle, 2 enregistrements)",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8088/api/reports/students/8 -> 200",
+          "ok": true
+        },
+        {
+          "name": "rapport individuel Lucas Fontaine (ETU008, groupe 4) : identite via student-service, stats et presence via attendance-service",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8088/api/reports/period?from=2026-12-14&to=2026-12-22 -> 200",
+          "ok": true
+        },
+        {
+          "name": "rapport de periode persiste (reportId 1)",
+          "ok": true
+        },
+        {
+          "name": "contenu du rapport de periode (totaux 13, 2 a risque)",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8088/api/reports/history -> 200 (1 rapport enregistre)",
+          "ok": true
+        },
+        {
+          "name": "GET http://localhost:8088/api/reports/history/1 -> 200",
+          "ok": true
+        },
+        {
+          "name": "le rapport relu contient le contenu JSON complet (summary.total=13)",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "statsSummary": {
+          "method": "GET",
+          "url": "http://localhost:8085/api/attendance/stats/summary",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "total": 13,
+            "present": 6,
+            "late": 1,
+            "absent": 4,
+            "excused": 2,
+            "presenceRate": 53.85,
+            "absenceRate": 30.77,
+            "justifiedAbsenceRate": 15.38,
+            "thresholdPercent": 25
+          }
+        },
+        "statsSummaryDay": {
+          "method": "GET",
+          "url": "http://localhost:8085/api/attendance/stats/summary?from=2026-12-22&to=2026-12-22",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "total": 2,
+            "present": 1,
+            "late": 0,
+            "absent": 0,
+            "excused": 1,
+            "presenceRate": 50,
+            "absenceRate": 0,
+            "justifiedAbsenceRate": 50,
+            "thresholdPercent": 25
+          }
+        },
+        "statsByGroup": {
+          "method": "GET",
+          "url": "http://localhost:8085/api/attendance/stats/by-group",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "groupId": 1,
+              "total": 9,
+              "present": 4,
+              "late": 1,
+              "absent": 3,
+              "excused": 1,
+              "presenceRate": 55.56,
+              "absenceRate": 33.33,
+              "justifiedAbsenceRate": 11.11
+            },
+            {
+              "groupId": 2,
+              "total": 2,
+              "present": 1,
+              "late": 0,
+              "absent": 1,
+              "excused": 0,
+              "presenceRate": 50,
+              "absenceRate": 50,
+              "justifiedAbsenceRate": 0
+            },
+            {
+              "groupId": 4,
+              "total": 2,
+              "present": 1,
+              "late": 0,
+              "absent": 0,
+              "excused": 1,
+              "presenceRate": 50,
+              "absenceRate": 0,
+              "justifiedAbsenceRate": 50
+            }
+          ]
+        },
+        "statsAtRisk": {
+          "method": "GET",
+          "url": "http://localhost:8085/api/attendance/stats/at-risk",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "studentId": 2,
+              "totalSessions": 3,
+              "present": 0,
+              "late": 0,
+              "absent": 3,
+              "excused": 0,
+              "presenceRate": 0,
+              "absenceRate": 100,
+              "justifiedAbsenceRate": 0,
+              "thresholdPercent": 25,
+              "atRisk": true
+            },
+            {
+              "studentId": 5,
+              "totalSessions": 1,
+              "present": 0,
+              "late": 0,
+              "absent": 1,
+              "excused": 0,
+              "presenceRate": 0,
+              "absenceRate": 100,
+              "justifiedAbsenceRate": 0,
+              "thresholdPercent": 25,
+              "atRisk": true
+            }
+          ]
+        },
+        "reportSummary": {
+          "method": "GET",
+          "url": "http://localhost:8088/api/reports/summary",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "generatedAt": "2026-12-26T18:03:59.705922800Z",
+            "summary": {
+              "total": 13,
+              "present": 6,
+              "late": 1,
+              "absent": 4,
+              "excused": 2,
+              "presenceRate": 53.85,
+              "absenceRate": 30.77,
+              "justifiedAbsenceRate": 15.38,
+              "thresholdPercent": 25
+            },
+            "atRiskCount": 2,
+            "atRiskStudents": [
+              {
+                "studentId": 2,
+                "studentNumber": "ETU002",
+                "firstName": "Yassine",
+                "lastName": "Benali",
+                "totalSessions": 3,
+                "absent": 3,
+                "absenceRate": 100,
+                "thresholdPercent": 25
+              },
+              {
+                "studentId": 5,
+                "studentNumber": "ETU005",
+                "firstName": "Lea",
+                "lastName": "Bernard",
+                "totalSessions": 1,
+                "absent": 1,
+                "absenceRate": 100,
+                "thresholdPercent": 25
+              }
+            ],
+            "groups": [
+              {
+                "groupId": 1,
+                "groupName": "L2-INFO-A",
+                "className": "L2 Informatique",
+                "studentCount": 3,
+                "total": 9,
+                "present": 4,
+                "late": 1,
+                "absent": 3,
+                "excused": 1,
+                "presenceRate": 55.56,
+                "absenceRate": 33.33,
+                "justifiedAbsenceRate": 11.11
+              },
+              {
+                "groupId": 2,
+                "groupName": "L2-INFO-B",
+                "className": "L2 Informatique",
+                "studentCount": 2,
+                "total": 2,
+                "present": 1,
+                "late": 0,
+                "absent": 1,
+                "excused": 0,
+                "presenceRate": 50,
+                "absenceRate": 50,
+                "justifiedAbsenceRate": 0
+              },
+              {
+                "groupId": 4,
+                "groupName": "L3-INFO-C",
+                "className": "L3 Informatique",
+                "studentCount": 2,
+                "total": 2,
+                "present": 1,
+                "late": 0,
+                "absent": 0,
+                "excused": 1,
+                "presenceRate": 50,
+                "absenceRate": 0,
+                "justifiedAbsenceRate": 50
+              }
+            ],
+            "subjects": [
+              {
+                "subjectId": 1,
+                "subjectCode": "SPRING",
+                "subjectName": "Java EE & Spring Boot",
+                "total": 6,
+                "present": 3,
+                "late": 1,
+                "absent": 2,
+                "excused": 0,
+                "presenceRate": 66.67,
+                "absenceRate": 33.33,
+                "justifiedAbsenceRate": 0
+              },
+              {
+                "subjectId": 2,
+                "subjectCode": "DBA",
+                "subjectName": "Bases de donnees avancees",
+                "total": 2,
+                "present": 1,
+                "late": 0,
+                "absent": 1,
+                "excused": 0,
+                "presenceRate": 50,
+                "absenceRate": 50,
+                "justifiedAbsenceRate": 0
+              },
+              {
+                "subjectId": 3,
+                "subjectCode": "RES",
+                "subjectName": "Reseaux et Securite",
+                "total": 3,
+                "present": 1,
+                "late": 0,
+                "absent": 1,
+                "excused": 1,
+                "presenceRate": 33.33,
+                "absenceRate": 33.33,
+                "justifiedAbsenceRate": 33.33
+              },
+              {
+                "subjectId": 4,
+                "subjectCode": "ARCH",
+                "subjectName": "Architecture logicielle",
+                "total": 2,
+                "present": 1,
+                "late": 0,
+                "absent": 0,
+                "excused": 1,
+                "presenceRate": 50,
+                "absenceRate": 0,
+                "justifiedAbsenceRate": 50
+              }
+            ]
+          }
+        },
+        "reportStudent8": {
+          "method": "GET",
+          "url": "http://localhost:8088/api/reports/students/8",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "generatedAt": "2026-12-26T18:03:59.788438600Z",
+            "studentId": 8,
+            "studentNumber": "ETU008",
+            "firstName": "Lucas",
+            "lastName": "Fontaine",
+            "email": "lucas.fontaine@campusflow.com",
+            "groupId": 4,
+            "stats": {
+              "studentId": 8,
+              "totalSessions": 1,
+              "present": 0,
+              "late": 0,
+              "absent": 0,
+              "excused": 1,
+              "presenceRate": 0,
+              "absenceRate": 0,
+              "justifiedAbsenceRate": 100,
+              "thresholdPercent": 25,
+              "atRisk": false
+            },
+            "attendances": [
+              {
+                "id": 13,
+                "studentId": 8,
+                "sessionId": 5,
+                "subjectId": 4,
+                "groupId": 4,
+                "sessionDate": "2026-12-22",
+                "status": "EXCUSED",
+                "note": "Absence non signalee",
+                "recordedBy": 3,
+                "justificationId": 3
+              }
+            ]
+          }
+        },
+        "reportPeriod": {
+          "method": "GET",
+          "url": "http://localhost:8088/api/reports/period?from=2026-12-14&to=2026-12-22",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "reportId": 1,
+            "generatedAt": "2026-12-26T18:04:00.087828600Z",
+            "from": "2026-12-14",
+            "to": "2026-12-22",
+            "content": {
+              "generatedAt": "2026-12-26T18:04:00.081816100Z",
+              "from": "2026-12-14",
+              "to": "2026-12-22",
+              "summary": {
+                "total": 13,
+                "present": 6,
+                "late": 1,
+                "absent": 4,
+                "excused": 2,
+                "presenceRate": 53.85,
+                "absenceRate": 30.77,
+                "justifiedAbsenceRate": 15.38,
+                "thresholdPercent": 25
+              },
+              "atRiskCount": 2,
+              "atRiskStudents": [
+                {
+                  "studentId": 2,
+                  "studentNumber": "ETU002",
+                  "firstName": "Yassine",
+                  "lastName": "Benali",
+                  "totalSessions": 3,
+                  "absent": 3,
+                  "absenceRate": 100,
+                  "thresholdPercent": 25
+                },
+                {
+                  "studentId": 5,
+                  "studentNumber": "ETU005",
+                  "firstName": "Lea",
+                  "lastName": "Bernard",
+                  "totalSessions": 1,
+                  "absent": 1,
+                  "absenceRate": 100,
+                  "thresholdPercent": 25
+                }
+              ],
+              "groups": [
+                {
+                  "groupId": 1,
+                  "groupName": "L2-INFO-A",
+                  "className": "L2 Informatique",
+                  "studentCount": 3,
+                  "total": 9,
+                  "present": 4,
+                  "late": 1,
+                  "absent": 3,
+                  "excused": 1,
+                  "presenceRate": 55.56,
+                  "absenceRate": 33.33,
+                  "justifiedAbsenceRate": 11.11
+                },
+                {
+                  "groupId": 2,
+                  "groupName": "L2-INFO-B",
+                  "className": "L2 Informatique",
+                  "studentCount": 2,
+                  "total": 2,
+                  "present": 1,
+                  "late": 0,
+                  "absent": 1,
+                  "excused": 0,
+                  "presenceRate": 50,
+                  "absenceRate": 50,
+                  "justifiedAbsenceRate": 0
+                },
+                {
+                  "groupId": 4,
+                  "groupName": "L3-INFO-C",
+                  "className": "L3 Informatique",
+                  "studentCount": 2,
+                  "total": 2,
+                  "present": 1,
+                  "late": 0,
+                  "absent": 0,
+                  "excused": 1,
+                  "presenceRate": 50,
+                  "absenceRate": 0,
+                  "justifiedAbsenceRate": 50
+                }
+              ],
+              "subjects": [
+                {
+                  "subjectId": 1,
+                  "subjectCode": "SPRING",
+                  "subjectName": "Java EE & Spring Boot",
+                  "total": 6,
+                  "present": 3,
+                  "late": 1,
+                  "absent": 2,
+                  "excused": 0,
+                  "presenceRate": 66.67,
+                  "absenceRate": 33.33,
+                  "justifiedAbsenceRate": 0
+                },
+                {
+                  "subjectId": 2,
+                  "subjectCode": "DBA",
+                  "subjectName": "Bases de donnees avancees",
+                  "total": 2,
+                  "present": 1,
+                  "late": 0,
+                  "absent": 1,
+                  "excused": 0,
+                  "presenceRate": 50,
+                  "absenceRate": 50,
+                  "justifiedAbsenceRate": 0
+                },
+                {
+                  "subjectId": 3,
+                  "subjectCode": "RES",
+                  "subjectName": "Reseaux et Securite",
+                  "total": 3,
+                  "present": 1,
+                  "late": 0,
+                  "absent": 1,
+                  "excused": 1,
+                  "presenceRate": 33.33,
+                  "absenceRate": 33.33,
+                  "justifiedAbsenceRate": 33.33
+                },
+                {
+                  "subjectId": 4,
+                  "subjectCode": "ARCH",
+                  "subjectName": "Architecture logicielle",
+                  "total": 2,
+                  "present": 1,
+                  "late": 0,
+                  "absent": 0,
+                  "excused": 1,
+                  "presenceRate": 50,
+                  "absenceRate": 0,
+                  "justifiedAbsenceRate": 50
+                }
+              ]
+            }
+          }
+        },
+        "reportHistory": {
+          "method": "GET",
+          "url": "http://localhost:8088/api/reports/history",
+          "status": 200,
+          "contentType": "application/json",
+          "body": [
+            {
+              "id": 1,
+              "type": "PERIOD",
+              "title": "Rapport de période du 2026-12-14 au 2026-12-22",
+              "fromDate": "2026-12-14",
+              "toDate": "2026-12-22",
+              "generatedBy": 1,
+              "generatedAt": "2026-12-26T18:04:00.087829Z"
+            }
+          ]
+        },
+        "reportHistoryDetail": {
+          "method": "GET",
+          "url": "http://localhost:8088/api/reports/history/1",
+          "status": 200,
+          "contentType": "application/json",
+          "body": {
+            "id": 1,
+            "type": "PERIOD",
+            "title": "Rapport de période du 2026-12-14 au 2026-12-22",
+            "fromDate": "2026-12-14",
+            "toDate": "2026-12-22",
+            "generatedBy": 1,
+            "generatedAt": "2026-12-26T18:04:00.087829Z"
+          }
+        }
+      }
+    },
+    {
+      "step": 20,
+      "title": "Controles d'acces par role (401 / 403 / 200)",
+      "checks": [
+        {
+          "name": "sans jeton : GET http://localhost:8085/api/attendance/stats/summary -> 401",
+          "ok": true
+        },
+        {
+          "name": "message d'erreur 401 du service",
+          "ok": true
+        },
+        {
+          "name": "jeton invalide : GET http://localhost:8081/api/auth/users -> 401",
+          "ok": true
+        },
+        {
+          "name": "ETUDIANT modifie le statut de sa propre presence -> 403",
+          "ok": true
+        },
+        {
+          "name": "message : Access denied: insufficient permissions for this resource (regle @PreAuthorize, role ETUDIANT refuse sur PUT)",
+          "ok": true
+        },
+        {
+          "name": "ETUDIANT liste toutes les presences -> 403",
+          "ok": true
+        },
+        {
+          "name": "ETUDIANT lit la presence d'un autre etudiant -> 403",
+          "ok": true
+        },
+        {
+          "name": "message : A student can only consult their own attendance records",
+          "ok": true
+        },
+        {
+          "name": "ETUDIANT tente d'enregistrer une presence -> 403",
+          "ok": true
+        },
+        {
+          "name": "ETUDIANT consulte les statistiques globales -> 403",
+          "ok": true
+        },
+        {
+          "name": "ETUDIANT liste tous les justificatifs -> 403",
+          "ok": true
+        },
+        {
+          "name": "ETUDIANT consulte les rapports -> 403",
+          "ok": true
+        },
+        {
+          "name": "ETUDIANT liste les etudiants -> 403",
+          "ok": true
+        },
+        {
+          "name": "ETUDIANT liste les comptes -> 403",
+          "ok": true
+        },
+        {
+          "name": "ETUDIANT autorise : lit sa propre presence -> 200",
+          "ok": true
+        },
+        {
+          "name": "ETUDIANT autorise : consulte l'emploi du temps -> 200",
+          "ok": true
+        },
+        {
+          "name": "PROFESSEUR enregistre une presence sur la seance d'un autre professeur (seance 1) -> 403",
+          "ok": true
+        },
+        {
+          "name": "message : Professor 3 is not authorized to record attendance for session 1",
+          "ok": true
+        },
+        {
+          "name": "PROFESSEUR lit une presence d'une seance qui n'est pas la sienne -> 403",
+          "ok": true
+        },
+        {
+          "name": "message : You can only consult attendance records of your own sessions",
+          "ok": true
+        },
+        {
+          "name": "PROFESSEUR approuve un justificatif -> 403",
+          "ok": true
+        },
+        {
+          "name": "PROFESSEUR liste les comptes -> 403",
+          "ok": true
+        },
+        {
+          "name": "PROFESSEUR consulte les rapports -> 403",
+          "ok": true
+        },
+        {
+          "name": "PROFESSEUR liste toutes les presences (reserve ADMIN) -> 403",
+          "ok": true
+        },
+        {
+          "name": "PROFESSEUR autorise : statistiques globales -> 200",
+          "ok": true
+        },
+        {
+          "name": "PROFESSEUR autorise : presence de sa propre seance -> 200",
+          "ok": true
+        },
+        {
+          "name": "PROFESSEUR autorise : ses seances (1 seance) -> 200",
+          "ok": true
+        },
+        {
+          "name": "ADMIN tente d'enregistrer une presence (reserve PROFESSEUR) -> 403",
+          "ok": true
+        },
+        {
+          "name": "ADMIN autorise : liste des comptes (13 comptes : 9 du seed + 4 crees) -> 200",
+          "ok": true
+        },
+        {
+          "name": "ADMIN autorise : rapports -> 200",
+          "ok": true
+        },
+        {
+          "name": "ADMIN autorise : tous les justificatifs (3 dossiers) -> 200",
+          "ok": true
+        }
+      ],
+      "captures": {
+        "unauthorizedService": {
+          "method": "GET",
+          "url": "http://localhost:8085/api/attendance/stats/summary",
+          "status": 401,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:04:01.041425200Z",
+            "status": 401,
+            "error": "Unauthorized",
+            "message": "Authentication required: missing, invalid or expired JWT token",
+            "path": "/api/attendance/stats/summary"
+          }
+        },
+        "studentModifyAttendanceForbidden": {
+          "method": "PUT",
+          "url": "http://localhost:8085/api/attendance/13",
+          "status": 403,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:04:01.054629100Z",
+            "status": 403,
+            "error": "Forbidden",
+            "message": "Access denied: insufficient permissions for this resource",
+            "path": "/api/attendance/13"
+          }
+        },
+        "studentReadOtherAttendanceForbidden": {
+          "method": "GET",
+          "url": "http://localhost:8085/api/attendance/1",
+          "status": 403,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:04:01.068661500Z",
+            "status": 403,
+            "error": "Forbidden",
+            "message": "A student can only consult their own attendance records",
+            "path": "/api/attendance/1"
+          }
+        },
+        "studentReportsForbidden": {
+          "method": "GET",
+          "url": "http://localhost:8088/api/reports/summary",
+          "status": 403,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:04:01.094738900Z",
+            "status": 403,
+            "error": "Forbidden",
+            "message": "Access denied: insufficient permissions for this resource",
+            "path": "/api/reports/summary"
+          }
+        },
+        "professorOtherSessionForbidden": {
+          "method": "POST",
+          "url": "http://localhost:8085/api/attendance",
+          "status": 403,
+          "contentType": "application/json",
+          "body": {
+            "timestamp": "2026-12-26T18:04:01.154462300Z",
+            "status": 403,
+            "error": "Forbidden",
+            "message": "Professor 3 is not authorized to record attendance for session 1",
+            "path": "/api/attendance"
+          }
+        }
+      }
+    }
+  ]
+}

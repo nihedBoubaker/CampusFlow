@@ -1,0 +1,270 @@
+
+=== Etape 1 - Config Server : configuration centralisee ===
+  PASS  GET http://localhost:8888/academic-service/default -> 200
+  PASS  nom du service servi
+  PASS  port 8084 et datasource servis par le Config Server
+  PASS  le Config Server lit le depot config-repo (Git/classpath)
+  PASS  GET http://localhost:8888/application/default -> 200
+  PASS  configuration commune servie (JWT + seuil d'absence + Jackson 2)
+
+=== Etape 2 - Discovery Server (Eureka) : enregistrement des services ===
+  PASS  GET http://localhost:8761/eureka/apps (Accept: application/json) -> 200
+  PASS  9 applications enregistrees
+  PASS  AUTH-SERVICE UP sur le port 8081
+  PASS  STUDENT-SERVICE UP sur le port 8082
+  PASS  PROFESSOR-SERVICE UP sur le port 8083
+  PASS  ACADEMIC-SERVICE UP sur le port 8084
+  PASS  ATTENDANCE-SERVICE UP sur le port 8085
+  PASS  JUSTIFICATION-SERVICE UP sur le port 8086
+  PASS  NOTIFICATION-SERVICE UP sur le port 8087
+  PASS  REPORT-SERVICE UP sur le port 8088
+  PASS  GATEWAY-SERVICE UP sur le port 8080
+  Tableau de bord : http://localhost:8761
+
+=== Etape 3 - Gateway : routage dynamique via Eureka (lb://) ===
+  PASS  POST http://localhost:8080/api/auth/login (routage lb://auth-service) -> 200
+  PASS  jeton ADMIN recu via la passerelle
+  PASS  GET http://localhost:8080/api/students sans jeton -> 401 (filtre JWT de la passerelle)
+  PASS  message du filtre global
+  PASS  GET http://localhost:8080/api/students avec jeton (lb://student-service) -> 200
+  PASS  6 etudiants du seed via la passerelle
+  PASS  GET http://localhost:8080/api/sessions/timetable?... (lb://academic-service) -> 200
+  PASS  3 seances du groupe 1 sur la semaine via la passerelle
+
+=== Etape 4 - Comptes : creation d'un administrateur et regle d'inscription ===
+  PASS  POST http://localhost:8081/api/auth/users (ADMIN) -> 201
+  PASS  identifiant du nouveau compte
+  PASS  role ADMIN
+  PASS  aucun mot de passe ni hash dans la reponse
+  PASS  POST http://localhost:8081/api/auth/register avec role ADMIN -> 403
+  PASS  message de refus
+
+=== Etape 5 - Securite : authentification, JWT et Authorize Swagger ===
+  PASS  POST http://localhost:8081/api/auth/login (admin@campusflow.com) -> 200
+  PASS  tokenType
+  PASS  duree de validite (ms)
+  PASS  role
+  PASS  userId
+  PASS  algorithme de signature
+  PASS  claims uid=1, role=ADMIN, sub=admin@campusflow.com, exp present
+  PASS  GET http://localhost:8081/api/auth/validate?token=... -> 200
+  PASS  jeton valide (valid=true, userId=1, role=ADMIN)
+  PASS  GET http://localhost:8081/api/auth/me (Bearer admin) -> 200
+  PASS  /me renvoie l'administrateur
+  PASS  POST /api/auth/login mauvais mot de passe -> 401
+
+=== Etape 6 - Professeur : creation du profil et du compte ===
+  PASS  POST http://localhost:8083/api/professors -> 201
+  PASS  identifiant professeur
+  PASS  profil professeur (departement 1, aucune matiere au depart)
+  PASS  POST http://localhost:8081/api/auth/users (PROFESSOR, professorId=3) -> 201
+  PASS  compte professeur cree (id 11, role PROFESSOR, professorId 3)
+
+=== Etape 7 - Referentiel academique : matiere, affectation, groupe ===
+  PASS  POST http://localhost:8084/api/subjects -> 201
+  PASS  matiere creee (id 4, code ARCH)
+  PASS  matiere enrichie (departement, aucun professeur)
+  PASS  PUT http://localhost:8084/api/subjects/4/professors/3 -> 200
+  PASS  professeur 3 affecte a la matiere 4
+  PASS  POST http://localhost:8084/api/groups -> 201
+  PASS  groupe cree (id 4, L3-INFO-C)
+  PASS  groupe rattache a la classe 2 (L3 Informatique, departement 1)
+
+=== Etape 8 - Etudiants : creation des profils, des comptes et connexion ===
+  PASS  POST http://localhost:8082/api/students (ETU007) -> 201
+  PASS  etudiante creee (id 7, groupe 4)
+  PASS  profil etudiant complet (ETU007, groupe verifie via Feign academic-service)
+  PASS  POST http://localhost:8081/api/auth/users (STUDENT, studentId=7) -> 201
+  PASS  compte etudiant cree (id 12, role STUDENT, studentId 7)
+  PASS  POST /api/auth/login (ines.laurent@campusflow.com) -> 200
+  PASS  jeton etudiant (role STUDENT, studentId 7)
+  PASS  POST http://localhost:8082/api/students (ETU008) -> 201 (2e etudiant du groupe 4)
+  PASS  POST http://localhost:8081/api/auth/users (STUDENT, studentId=8) -> 201
+  PASS  compte etudiant cree (id 13, role STUDENT, studentId 8)
+  PASS  POST /api/auth/login (lucas.fontaine@campusflow.com) -> 200
+  PASS  jeton etudiant (role STUDENT, studentId 8)
+
+=== Etape 9 - Seance : creation d'une seance pour le professeur 3 et le groupe 4 ===
+  PASS  POST http://localhost:8084/api/sessions -> 201
+  PASS  seance creee (id 5)
+  PASS  seance enrichie (matiere ARCH, groupe L3-INFO-C, professeur 3, salle D404, 22/12/2026 08:00-10:00)
+  PASS  POST /api/sessions en conflit (meme professeur, meme creneau) -> 409
+  PASS  message de conflit explicite
+
+=== Etape 10 - Emploi du temps : consultation par groupe et par professeur ===
+  PASS  GET http://localhost:8084/api/sessions/timetable?groupId=4&from=2026-12-21&to=2026-12-25 (etudiante) -> 200
+  PASS  emploi du temps du groupe 4 : 1 seance le mardi 22/12/2026 (id 5)
+  PASS  POST /api/auth/login (claire.moreau@campusflow.com) -> 200
+  PASS  jeton professeur (role PROFESSOR, professorId 3)
+  PASS  GET http://localhost:8084/api/sessions/timetable?professorId=3&from=2026-12-21&to=2026-12-31 (professeur) -> 200
+  PASS  emploi du temps du professeur 3 : 1 seance, groupe non filtre (groupId absent)
+  PASS  GET /api/sessions/timetable?groupId=1&from=2026-12-14&to=2026-12-18 -> 200
+  PASS  emploi du temps du groupe 1 (seed) : 3 jours chronologiques LUNDI/MERCREDI/VENDREDI
+
+=== Etape 11 - Presence : le professeur de la seance enregistre PRESENT ===
+  PASS  POST http://localhost:8085/api/attendance -> 201
+  PASS  presence creee (id 12)
+  PASS  snapshot complet (student 7, session 5, matiere 4, groupe 4, 22/12/2026, PRESENT, recordedBy 3)
+  PASS  GET http://localhost:8085/api/attendance/12 (professeur de la seance) -> 200
+  PASS  GET http://localhost:8082/api/students/7 -> 200 (profil utilise par attendance-service via Feign)
+  PASS  l'etudiante 7 appartient bien au groupe 4 de la seance (student-service)
+  PASS  GET http://localhost:8084/api/sessions/5 -> 200 (seance utilisee par attendance-service via Feign)
+  PASS  la seance 5 appartient au professeur 3 / groupe 4 / matiere 4 (academic-service)
+
+=== Etape 12 - Regles metier et communication synchrone (OpenFeign) ===
+  PASS  POST /api/auth/login (sophie.martin@campusflow.com) -> 200
+  PASS  professeur 1 sur la seance du professeur 3 -> 403
+  PASS  message : le professeur n'est pas affecte a la seance
+  PASS  etudiante 1 (groupe 1) dans la seance du groupe 4 -> 400
+  PASS  message construit avec le nom recupere aupres de student-service (Feign) : "Student Alice Dupont (id 1) does not belong to the group of session 5"
+  PASS  etudiant 999 inexistant -> 404 (erreur 404 de student-service propagee par Feign)
+  PASS  message : Student not found with id 999
+  PASS  doublon (etudiante 7 + seance 5 deja enregistres) -> 409
+  PASS  message : Attendance already recorded for student 7 and session 5
+
+=== Etape 13 - Absence : le professeur enregistre ABSENT pour le second etudiant et l'evenement est publie ===
+  PASS  POST http://localhost:8085/api/attendance (ABSENT, etudiant 8) -> 201
+  PASS  absence creee (id 13)
+  PASS  statut ABSENT enregistre
+  PASS  absence rattachee a l'etudiant 8 / seance 5 / groupe 4 / 22-12-2026 (recordedBy 3)
+  PASS  le message attendance.created est publie sur RabbitMQ et acquitte par le consommateur (ack +1)
+
+=== Etape 14 - RabbitMQ : exchange, files, routing keys, DLQ et message non traite ===
+  PASS  GET http://localhost:15672/api/exchanges/%2F/campusflow.events -> 200
+  PASS  exchange topic durable campusflow.events
+  PASS  GET http://localhost:15672/api/exchanges/%2F/campusflow.dlx -> 200
+  PASS  exchange topic durable campusflow.dlx (dead-letter)
+  PASS  notification.attendance.queue : durable, 1 consommateur, renvoi vers notification.attendance.dlq (x-dead-letter-exchange=campusflow.dlx)
+  PASS  DLQ notification.attendance.dlq declaree
+  PASS  notification.attendance-status.queue : durable, 1 consommateur, renvoi vers notification.attendance-status.dlq (x-dead-letter-exchange=campusflow.dlx)
+  PASS  DLQ notification.attendance-status.dlq declaree
+  PASS  notification.justification.queue : durable, 1 consommateur, renvoi vers notification.justification.dlq (x-dead-letter-exchange=campusflow.dlx)
+  PASS  DLQ notification.justification.dlq declaree
+  PASS  binding campusflow.events --[attendance.created]--> notification.attendance.queue
+  PASS  binding campusflow.events --[attendance.status.changed]--> notification.attendance-status.queue
+  PASS  binding campusflow.events --[justification.decided]--> notification.justification.queue
+  PASS  DLQ notification.attendance.dlq vide avant le test
+  PASS  publication d'un message invalide sur attendance.created (routed=true)
+  PASS  apres les tentatives de retry (3), le message non traite est route vers notification.attendance.dlq
+  PASS  le message en DLQ porte l'en-tete x-death (raison rejected, routing-key attendance.created, file d'origine)
+  PASS  le payload DLQ est bien le message invalide publie
+  PASS  DLQ vide apres consommation du message (ackmode ack_requeue_false)
+
+=== Etape 15 - Notification reelle : creation asynchrone et consultation REST ===
+  PASS  GET http://localhost:8087/api/notifications/my (etudiant 8, Lucas Fontaine) -> 200
+  PASS  notification ABSENCE_RECORDED creee par notification-service (pas un log console) et persistee en base
+  PASS  contenu exact : titre "Absence enregistrée", message avec etudiant, seance et date, non lue
+  PASS  cle d'idempotence : eventId de l'evenement avec suffixe :STUDENT
+  PASS  l'autre etudiante (Ines, presente) ne recoit aucune notification
+  PASS  GET http://localhost:8087/api/notifications (ADMIN) -> 200
+  PASS  alerte de seuil ABSENCE_THRESHOLD_EXCEEDED creee pour les administrateurs (1 absence / 1 seance = 100 % > 25 %)
+  PASS  contenu exact de l'alerte : "L'étudiant Lucas Fontaine (id 8) a un taux d'absence injustifiée de 100.0% (seuil autorisé : 25.0%)."
+  PASS  meme evenement de base que la notification etudiante (suffixe :ADMIN)
+  PASS  GET http://localhost:8087/api/notifications?studentId=8 (ADMIN inspecte un etudiant) -> 200
+  PASS  l'admin retrouve la notification de l'etudiant 8
+  PASS  GET /api/notifications/unread-count (Lucas) -> 1 non lue
+  PASS  GET /api/notifications/unread-count (admin) -> 3 non lues (2 du seed + alerte de seuil)
+
+=== Etape 16 - Justificatif : depot par l'etudiant pour sa propre absence ===
+  PASS  POST http://localhost:8086/api/justifications (multipart) -> 201
+  PASS  justificatif cree (id 3, PENDING, absence 13, etudiant 8)
+  PASS  metadonnees du fichier (certificat.pdf, application/pdf, taille reelle)
+  PASS  second depot PENDING pour la meme absence -> 409
+  PASS  message : A justification is already pending for attendance 13
+  PASS  GET http://localhost:8086/api/justifications/3/file (proprietaire) -> 200 application/pdf
+  PASS  contenu du fichier identique au PDF envoye
+  PASS  GET /api/justifications/3/history -> 200 (1 evenement SUBMITTED)
+  PASS  POST /api/auth/login (alice.dupont@campusflow.com) -> 200
+  PASS  une autre etudiante (Alice) lit le justificatif 3 -> 403
+  PASS  message : A student can only consult their own justifications
+  PASS  Alice deposant pour l'absence de Lucas -> 403
+  PASS  refus 403 renvoye par attendance-service lors de la verification Feign de l'absence (lecture d'une presence d'un autre etudiant)
+  PASS  GET http://localhost:8086/api/justifications?status=PENDING (ADMIN) -> 200 (dossiers 2 et 3)
+
+=== Etape 17 - Decision ADMIN : rejet motive du dossier 2, approbation du dossier 3 ===
+  PASS  PUT http://localhost:8086/api/justifications/2/reject sans motif -> 400
+  PASS  erreur de validation sur rejectionReason
+  PASS  PUT http://localhost:8086/api/justifications/2/reject (motif fourni) -> 200
+  PASS  dossier 2 REJECTED, motif et evaluateur enregistres
+  PASS  GET http://localhost:8085/api/attendance/8 -> 200 : l'absence reste ABSENT apres rejet
+  PASS  POST /api/auth/login (lea.bernard@campusflow.com) -> 200
+  PASS  notification JUSTIFICATION_REJECTED recue par Lea (via RabbitMQ)
+  PASS  contenu exact du rejet : titre "Justificatif rejete", motif inclus
+  PASS  eventId de l'evenement justification.decided (sans suffixe)
+  PASS  PUT /api/justifications/2/approve sur un dossier deja traite -> 409
+  PASS  message : Justification 2 has already been processed (status: REJECTED)
+  PASS  PUT http://localhost:8086/api/justifications/3/approve (ADMIN) -> 200
+  PASS  dossier 3 APPROVED par l'admin 1
+  PASS  GET http://localhost:8085/api/attendance/13 -> 200 : EXCUSED et justificationId 3 (mis a jour via Feign)
+  PASS  historique du dossier 3 : SUBMITTED puis APPROVED
+  PASS  notification JUSTIFICATION_APPROVED recue par Lucas (via RabbitMQ)
+  PASS  contenu exact de l'approbation : titre "Justificatif approuvé", absence marquée EXCUSED
+
+=== Etape 18 - Suivi des statuts, notifications lues et statistiques de l'etudiant ===
+  PASS  GET http://localhost:8085/api/attendance/student/8/stats (etudiant) -> 200
+  PASS  statistiques Lucas : 1 seance, 1 EXCUSED, 0 absence injustifiee, atRisk=false (EXCUSED exclu du taux)
+  PASS  GET http://localhost:8085/api/attendance/student/8 -> 200 (1 enregistrement : id 13 EXCUSED, justificationId 3)
+  PASS  GET /api/notifications/unread-count (Lucas) -> 2 non lues (absence + approbation)
+  PASS  PUT http://localhost:8087/api/notifications/7/read -> 200 (notification marquee lue)
+  PASS  readAt renseigne
+  PASS  GET /api/notifications/unread-count (Lucas) -> 1 non lue
+  PASS  marquage lu idempotent (2e appel) -> 200, toujours lue
+  PASS  Lea conserve ses notifications non lues (dont JUSTIFICATION_REJECTED)
+
+=== Etape 19 - Statistiques et rapports a partir des donnees reelles ===
+  PASS  GET http://localhost:8085/api/attendance/stats/summary (ADMIN) -> 200
+  PASS  resume global : 13 enregistrements, 6 PRESENT, 1 LATE, 4 ABSENT, 2 EXCUSED, taux 53.85 / 30.77 / 15.38, seuil 25
+  PASS  GET /api/attendance/stats/summary?from=2026-12-22&to=2026-12-22 -> 200
+  PASS  resume du 22/12/2026 : 2 enregistrements, 1 PRESENT, 1 EXCUSED, 0 ABSENT, 50 % de presence, 0 % d'absence injustifiee
+  PASS  GET http://localhost:8085/api/attendance/stats/by-group -> 200 (3 groupes)
+  PASS  groupe 1 : 9 enregistrements ; groupe 2 : 2 ; nouveau groupe 4 : 2 (1 PRESENT, 1 EXCUSED, 0 ABSENT, 50 % de presence)
+  PASS  GET http://localhost:8085/api/attendance/stats/at-risk -> 200
+  PASS  etudiants au-dessus du seuil : Yassine Benali (2) et Lea Bernard (5) uniquement — Lucas (absence justifiee) et Ines (aucune absence) n'y figurent pas
+  PASS  GET http://localhost:8088/api/reports/summary (ADMIN) -> 200
+  PASS  rapport global : totaux 13, 2 etudiants a risque, 3 groupes, 4 matieres
+  PASS  groupe 4 enrichi via Feign (academic-service + student-service) : L3-INFO-C, L3 Informatique, 2 etudiants, 2 enregistrements
+  PASS  matiere 4 enrichie (ARCH, Architecture logicielle, 2 enregistrements)
+  PASS  GET http://localhost:8088/api/reports/students/8 -> 200
+  PASS  rapport individuel Lucas Fontaine (ETU008, groupe 4) : identite via student-service, stats et presence via attendance-service
+  PASS  GET http://localhost:8088/api/reports/period?from=2026-12-14&to=2026-12-22 -> 200
+  PASS  rapport de periode persiste (reportId 1)
+  PASS  contenu du rapport de periode (totaux 13, 2 a risque)
+  PASS  GET http://localhost:8088/api/reports/history -> 200 (1 rapport enregistre)
+  PASS  GET http://localhost:8088/api/reports/history/1 -> 200
+  PASS  le rapport relu contient le contenu JSON complet (summary.total=13)
+
+=== Etape 20 - Controles d'acces par role (401 / 403 / 200) ===
+  PASS  sans jeton : GET http://localhost:8085/api/attendance/stats/summary -> 401
+  PASS  message d'erreur 401 du service
+  PASS  jeton invalide : GET http://localhost:8081/api/auth/users -> 401
+  PASS  ETUDIANT modifie le statut de sa propre presence -> 403
+  PASS  message : Access denied: insufficient permissions for this resource (regle @PreAuthorize, role ETUDIANT refuse sur PUT)
+  PASS  ETUDIANT liste toutes les presences -> 403
+  PASS  ETUDIANT lit la presence d'un autre etudiant -> 403
+  PASS  message : A student can only consult their own attendance records
+  PASS  ETUDIANT tente d'enregistrer une presence -> 403
+  PASS  ETUDIANT consulte les statistiques globales -> 403
+  PASS  ETUDIANT liste tous les justificatifs -> 403
+  PASS  ETUDIANT consulte les rapports -> 403
+  PASS  ETUDIANT liste les etudiants -> 403
+  PASS  ETUDIANT liste les comptes -> 403
+  PASS  ETUDIANT autorise : lit sa propre presence -> 200
+  PASS  ETUDIANT autorise : consulte l'emploi du temps -> 200
+  PASS  PROFESSEUR enregistre une presence sur la seance d'un autre professeur (seance 1) -> 403
+  PASS  message : Professor 3 is not authorized to record attendance for session 1
+  PASS  PROFESSEUR lit une presence d'une seance qui n'est pas la sienne -> 403
+  PASS  message : You can only consult attendance records of your own sessions
+  PASS  PROFESSEUR approuve un justificatif -> 403
+  PASS  PROFESSEUR liste les comptes -> 403
+  PASS  PROFESSEUR consulte les rapports -> 403
+  PASS  PROFESSEUR liste toutes les presences (reserve ADMIN) -> 403
+  PASS  PROFESSEUR autorise : statistiques globales -> 200
+  PASS  PROFESSEUR autorise : presence de sa propre seance -> 200
+  PASS  PROFESSEUR autorise : ses seances (1 seance) -> 200
+  PASS  ADMIN tente d'enregistrer une presence (reserve PROFESSEUR) -> 403
+  PASS  ADMIN autorise : liste des comptes (13 comptes : 9 du seed + 4 crees) -> 200
+  PASS  ADMIN autorise : rapports -> 200
+  PASS  ADMIN autorise : tous les justificatifs (3 dossiers) -> 200
+
+=== SYNTHESE : 226 verifications reussies, 0 echec(s) ===
+Captures ecrites dans C:/Users/ASUS/tools/e2e/demo-run.json

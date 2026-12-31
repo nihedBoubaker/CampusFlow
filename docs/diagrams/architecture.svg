@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 746" width="1000" height="746"><defs><marker id="ah-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="ah-uml" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="ah-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="ah-dash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs><rect x="0" y="0" width="1000" height="746" fill="#ffffff"/><rect x="220" y="14" width="760" height="54" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="600" y="35" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Clients : Swagger UI (8081–8088) · curl · scripts Node.js (e2e, démo) — aucun frontend</text>
+<text x="600" y="54" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle">Les appels ciblent la passerelle (ou directement le service pour sa documentation Swagger)</text>
+<line x1="600" y1="68" x2="600" y2="102" stroke="#334155" stroke-width="1.5" marker-end="url(#ah-dark)"/>
+<rect x="220" y="104" width="760" height="56" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="600" y="127" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#312e81" text-anchor="middle">gateway-service :8080 — Spring Cloud Gateway (WebFlux)</text>
+<text x="600" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#3730a3" text-anchor="middle">JwtAuthenticationGatewayFilter · routage dynamique lb://NOM-SERVICE via Eureka · CORS</text>
+<line x1="600" y1="160" x2="600" y2="194" stroke="#334155" stroke-width="1.5" marker-end="url(#ah-dark)"/>
+<text x="606" y="181" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#475569">HTTP + en-tête Authorization: Bearer &lt;JWT&gt;</text>
+<rect x="220" y="196" width="760" height="304" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+<text x="232" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Microservices métier — Spring Boot 4.2.0 · Java 17 · une base MySQL par service</text>
+<text x="968" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#475569" text-anchor="end">synchrone : OpenFeign (JWT relayé)</text>
+<rect x="232" y="232" width="172" height="92" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="242" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">auth-service</text>
+<text x="242" y="265" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569">port :8081</text>
+<text x="242" y="281" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">JWT, BCrypt, rôles</text>
+<text x="242" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">ADMIN · PROFESSOR · STUDENT</text>
+<text x="242" y="313" font-family="Consolas, 'Courier New', monospace" font-size="8.4" font-weight="normal" fill="#1d4ed8">BDD : campusflow_auth</text>
+<rect x="420" y="232" width="172" height="92" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="430" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">student-service</text>
+<text x="430" y="265" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569">port :8082</text>
+<text x="430" y="281" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">Étudiants (identité,</text>
+<text x="430" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">groupe, coordonnées)</text>
+<text x="430" y="313" font-family="Consolas, 'Courier New', monospace" font-size="8.4" font-weight="normal" fill="#1d4ed8">BDD : campusflow_student</text>
+<rect x="608" y="232" width="172" height="92" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="618" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">professor-service</text>
+<text x="618" y="265" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569">port :8083</text>
+<text x="618" y="281" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">Enseignants (département,</text>
+<text x="618" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">matières enseignées)</text>
+<text x="618" y="313" font-family="Consolas, 'Courier New', monospace" font-size="8.4" font-weight="normal" fill="#1d4ed8">BDD : campusflow_professor</text>
+<rect x="796" y="232" width="172" height="92" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="806" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">academic-service</text>
+<text x="806" y="265" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569">port :8084</text>
+<text x="806" y="281" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">Départements, classes,</text>
+<text x="806" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">groupes, matières, séances</text>
+<text x="806" y="313" font-family="Consolas, 'Courier New', monospace" font-size="8.4" font-weight="normal" fill="#1d4ed8">BDD : campusflow_academic</text>
+<rect x="232" y="356" width="172" height="92" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="242" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">attendance-service</text>
+<text x="242" y="389" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569">port :8085</text>
+<text x="242" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">Présences, absences,</text>
+<text x="242" y="419" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">retards, statistiques</text>
+<text x="242" y="437" font-family="Consolas, 'Courier New', monospace" font-size="8.4" font-weight="normal" fill="#1d4ed8">BDD : campusflow_attendance</text>
+<rect x="316" y="348" width="80" height="15" rx="7.5" fill="#c2410c"/>
+<text x="356" y="359" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle">PRODUCTEUR</text>
+<rect x="420" y="356" width="172" height="92" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="430" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">justification-service</text>
+<text x="430" y="389" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569">port :8086</text>
+<text x="430" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">Justificatifs, validation</text>
+<text x="430" y="419" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">et refus (workflow)</text>
+<text x="430" y="437" font-family="Consolas, 'Courier New', monospace" font-size="8.4" font-weight="normal" fill="#1d4ed8">BDD : campusflow_justification</text>
+<rect x="504" y="348" width="80" height="15" rx="7.5" fill="#c2410c"/>
+<text x="544" y="359" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle">PRODUCTEUR</text>
+<rect x="608" y="356" width="172" height="92" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="618" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">notification-service</text>
+<text x="618" y="389" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569">port :8087</text>
+<text x="618" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">Notifications persistées,</text>
+<text x="618" y="419" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">consultation REST</text>
+<text x="618" y="437" font-family="Consolas, 'Courier New', monospace" font-size="8.4" font-weight="normal" fill="#1d4ed8">BDD : campusflow_notification</text>
+<rect x="692" y="348" width="80" height="15" rx="7.5" fill="#15803d"/>
+<text x="732" y="359" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle">CONSOMMATEUR</text>
+<rect x="796" y="356" width="172" height="92" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="806" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">report-service</text>
+<text x="806" y="389" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569">port :8088</text>
+<text x="806" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">Rapports, statistiques,</text>
+<text x="806" y="419" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#1e293b">historique des rapports</text>
+<text x="806" y="437" font-family="Consolas, 'Courier New', monospace" font-size="8.4" font-weight="normal" fill="#1d4ed8">BDD : campusflow_report</text>
+<text x="600" y="478" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">Références croisées entre services = identifiants (Long) ; aucune relation JPA inter-services (résolution via OpenFeign)</text>
+<line x1="420" y1="500" x2="420" y2="546" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ah-blue)"/>
+<text x="428" y="528" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-weight="normal" fill="#1d4ed8">JDBC / JPA — une base dédiée par service</text>
+<line x1="840" y1="500" x2="840" y2="546" stroke="#c2410c" stroke-width="1.5" marker-end="url(#ah-orange)"/>
+<text x="834" y="524" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#c2410c" text-anchor="end">publication</text>
+<line x1="920" y1="546" x2="920" y2="500" stroke="#c2410c" stroke-width="1.5" marker-end="url(#ah-orange)"/>
+<text x="926" y="524" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#c2410c">consommation</text>
+<rect x="220" y="548" width="470" height="112" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="232" y="568" font-family="Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="600" fill="#1e3a8a">MySQL 8.4 — 8 bases, une par service</text>
+<rect x="232" y="578" width="220" height="17" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+<text x="240" y="590" font-family="Consolas, 'Courier New', monospace" font-size="9.4" font-weight="normal" fill="#1e40af">campusflow_auth</text>
+<rect x="460" y="578" width="220" height="17" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+<text x="468" y="590" font-family="Consolas, 'Courier New', monospace" font-size="9.4" font-weight="normal" fill="#1e40af">campusflow_student</text>
+<rect x="232" y="597.5" width="220" height="17" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+<text x="240" y="609.5" font-family="Consolas, 'Courier New', monospace" font-size="9.4" font-weight="normal" fill="#1e40af">campusflow_professor</text>
+<rect x="460" y="597.5" width="220" height="17" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+<text x="468" y="609.5" font-family="Consolas, 'Courier New', monospace" font-size="9.4" font-weight="normal" fill="#1e40af">campusflow_academic</text>
+<rect x="232" y="617" width="220" height="17" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+<text x="240" y="629" font-family="Consolas, 'Courier New', monospace" font-size="9.4" font-weight="normal" fill="#1e40af">campusflow_attendance</text>
+<rect x="460" y="617" width="220" height="17" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+<text x="468" y="629" font-family="Consolas, 'Courier New', monospace" font-size="9.4" font-weight="normal" fill="#1e40af">campusflow_justification</text>
+<rect x="232" y="636.5" width="220" height="17" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+<text x="240" y="648.5" font-family="Consolas, 'Courier New', monospace" font-size="9.4" font-weight="normal" fill="#1e40af">campusflow_notification</text>
+<rect x="460" y="636.5" width="220" height="17" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+<text x="468" y="648.5" font-family="Consolas, 'Courier New', monospace" font-size="9.4" font-weight="normal" fill="#1e40af">campusflow_report</text>
+<rect x="720" y="548" width="260" height="112" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+<text x="732" y="568" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="600" fill="#7c2d12">RabbitMQ 4 (conteneur Docker)</text>
+<text x="732" y="587" font-family="Segoe UI, Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#7c2d12">Exchange topic durable campusflow.events</text>
+<text x="732" y="602.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#7c2d12">3 files notification.*.queue + 3 DLQ</text>
+<text x="732" y="618" font-family="Segoe UI, Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#7c2d12">DLX campusflow.dlx · retry ×3 puis rejet</text>
+<text x="732" y="633.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#7c2d12">Idempotence : event_id unique (notification)</text>
+<rect x="20" y="70" width="130" height="88" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="85" y="89" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">config-service</text>
+<text x="85" y="104" font-family="Consolas, 'Courier New', monospace" font-size="10.4" font-weight="normal" fill="#0f172a" text-anchor="middle">port :8888</text>
+<text x="85" y="119" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-weight="normal" fill="#0f172a" text-anchor="middle">Config Server</text>
+<text x="85" y="133" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#0f172a" text-anchor="middle">config-repo (YAML</text>
+<text x="85" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#0f172a" text-anchor="middle">centralisés)</text>
+<rect x="20" y="300" width="130" height="88" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="85" y="319" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="middle">discovery-service</text>
+<text x="85" y="334" font-family="Consolas, 'Courier New', monospace" font-size="10.4" font-weight="normal" fill="#0f172a" text-anchor="middle">port :8761</text>
+<text x="85" y="349" font-family="Segoe UI, Arial, sans-serif" font-size="10.3" font-weight="normal" fill="#0f172a" text-anchor="middle">Eureka Server</text>
+<text x="85" y="363" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#0f172a" text-anchor="middle">annuaire des</text>
+<text x="85" y="377" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#0f172a" text-anchor="middle">instances</text>
+<path d="M150,100 L216,121" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah-dash)"/>
+<text x="153" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#475569">config</text>
+<path d="M150,134 H186 V268 H218" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah-dash)"/>
+<text x="189" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#475569">config</text>
+<path d="M232,160 V178 H176 V344 H150" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah-dash)"/>
+<text x="170" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="end">Eureka (lb://)</text>
+<line x1="220" y1="366" x2="152" y2="366" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah-dash)"/>
+<text x="185" y="360" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="normal" fill="#475569" text-anchor="middle">enregistrement</text>
+<line x1="28" y1="704" x2="58" y2="704" stroke="#334155" stroke-width="1.5"/>
+<text x="64" y="708" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#475569">Appel HTTP / OpenFeign (JWT relayé)</text>
+<line x1="320" y1="704" x2="350" y2="704" stroke="#c2410c" stroke-width="2"/>
+<text x="356" y="708" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#475569">Flux asynchrone RabbitMQ (publication / consommation)</text>
+<line x1="720" y1="704" x2="750" y2="704" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="756" y="708" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#475569">Infrastructure (config, découverte)</text>
+<text x="500" y="730" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="normal" fill="#64748b" text-anchor="middle">Modules partagés : common-jwt · common-security (filtre JWT, OpenAPI, exceptions, Feign) · common-events · common-messaging</text></svg>

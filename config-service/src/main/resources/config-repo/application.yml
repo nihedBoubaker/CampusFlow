@@ -1,0 +1,70 @@
+
+spring:
+  http:
+    converters:
+      preferred-json-mapper: jackson2
+  jackson2:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 5000
+            read-timeout: 10000
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:campusflow}
+    password: ${RABBITMQ_PASSWORD}
+    connection-timeout: 5s
+    # Publisher confirms/returns report broker rejections and unroutable events
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        auto-startup: true
+        acknowledge-mode: auto
+        # Failed messages are rejected and dead-lettered after retries
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 500ms
+          multiplier: 2.0
+          max-interval: 2000ms
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+    registry-fetch-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 10
+    lease-expiration-duration-in-seconds: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+campusflow:
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+      expiration-ms: 86400000
+  attendance:
+    # Maximum allowed rate of unjustified absences per student
+    absence-threshold-percent: 25

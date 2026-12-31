@@ -1,0 +1,276 @@
+
+=== RabbitMQ messaging topology ===
+PASS  RabbitMQ topic exchange campusflow.events exists
+PASS  RabbitMQ dead-letter exchange campusflow.dlx exists
+PASS  RabbitMQ declares 3 notification queues and 3 DLQs
+PASS  notification.attendance.queue is durable, has 1 consumer and dead-letters to notification.attendance.dlq
+PASS  notification.attendance-status.queue is durable, has 1 consumer and dead-letters to notification.attendance-status.dlq
+PASS  notification.justification.queue is durable, has 1 consumer and dead-letters to notification.justification.dlq
+PASS  binding campusflow.events --[attendance.created]--> notification.attendance.queue exists
+PASS  binding campusflow.events --[attendance.status.changed]--> notification.attendance-status.queue exists
+PASS  binding campusflow.events --[justification.decided]--> notification.justification.queue exists
+
+=== Gateway & authentication ===
+PASS  gateway refuses request without token (401)
+PASS  gateway 401 returns ApiError JSON
+PASS  gateway refuses invalid token (401)
+PASS  admin login role
+PASS  professor login professorId (sophie)
+PASS  professor login professorId (karim)
+PASS  student login studentId (alice)
+PASS  student login studentId (yassine)
+PASS  student login studentId (lea)
+PASS  login with wrong password -> 401
+PASS  login validation errors -> 400
+PASS  GET /api/auth/me alice
+PASS  GET /api/auth/me studentId
+PASS  GET /api/auth/me without token -> 401
+PASS  GET /api/auth/me invalid token -> 401
+PASS  GET /api/auth/validate valid token -> 200
+PASS  validate returns valid=true
+PASS  validate garbage -> valid=false
+
+=== Public registration & admin user management ===
+PASS  admin creates student profile for registration -> 201 (id 7)
+PASS  STUDENT registration without studentId -> 400
+PASS  public register -> 201
+PASS  public register default role STUDENT linked to studentId
+PASS  register duplicate email -> 409
+PASS  public register cannot create ADMIN (403)
+PASS  new registered user can login
+PASS  registered student reads own student profile -> 200
+PASS  new STUDENT cannot list students -> 403
+PASS  STUDENT cannot read attendance of another student -> 403
+PASS  admin lists users -> 200
+PASS  admin lists at least 10 users
+PASS  professor cannot list users -> 403
+PASS  admin create STUDENT without studentId -> 400
+PASS  admin create PROFESSOR user -> 201
+PASS  admin updates user -> 200
+PASS  updated firstName persisted
+PASS  admin cannot delete own account -> 400
+PASS  admin deletes user -> 204
+
+=== Student service (CRUD + Feign verification of group) ===
+PASS  admin lists 7 students (6 seeded + Nina)
+PASS  professor lists students -> 200
+PASS  student cannot read another student -> 403
+PASS  student reads own profile -> 200
+PASS  search students by name
+PASS  search by name returns Alice
+PASS  search students by className (Feign academic-service) returns 5 students
+PASS  students of group 1
+PASS  create student with unknown group (Feign 404) -> 404
+PASS  create student -> 201
+PASS  duplicate studentNumber -> 409
+PASS  student validation error -> 400
+PASS  assign unknown group (Feign 404) -> 404
+PASS  assign group 2 -> 200
+PASS  student group updated
+PASS  delete student -> 204
+PASS  delete Nina student profile -> 204
+PASS  professor cannot create student -> 403
+
+=== Professor service ===
+PASS  admin lists 2 professors
+PASS  professors of department 1
+PASS  professors of subject 1
+PASS  create professor -> 201
+PASS  assign unknown subject (Feign 404) -> 404
+PASS  assign subjects [2,2,3] -> 200 deduplicated
+PASS  search professor by name
+PASS  delete professor -> 204
+
+=== Academic service (catalog, conflicts, Feign checks) ===
+PASS  1 seeded department
+PASS  2 seeded classes
+PASS  3 seeded groups
+PASS  3 seeded subjects
+PASS  4 seeded sessions
+PASS  group 1 students via Feign student-service
+PASS  subject 1 professors enriched via Feign professor-service
+PASS  create department -> 201
+PASS  duplicate department code -> 409
+PASS  create class with unknown department -> 404
+PASS  create class -> 201
+PASS  create group -> 201
+PASS  duplicate group name in class -> 409
+PASS  delete empty group -> 204
+PASS  delete empty class -> 204
+PASS  delete empty department -> 204
+PASS  professor not assigned to subject -> 400
+PASS  session endTime before startTime -> 400
+PASS  professor cannot create session -> 403
+PASS  create valid session -> 201
+PASS  new session id is 5
+PASS  session response enriched with subject and group names
+PASS  session professor/group conflict -> 409
+PASS  session room conflict on existing seeded session -> 409
+PASS  room conflict with newly created session -> 409
+PASS  update session with invalid times -> 400
+PASS  sessions of professor 1 (includes new session)
+PASS  filter sessions by groupId=1
+PASS  student reads group timetable (emploi du temps) grouped by day
+PASS  timetable days are chronological with day names
+PASS  timetable includes the newly created session 5
+PASS  professor timetable filtered by professorId=2
+PASS  timetable without groupId or professorId -> 400
+PASS  timetable with from after to -> 400
+PASS  timetable for unknown group -> 404
+
+=== Attendance service (business rules) ===
+PASS  student cannot record attendance -> 403
+PASS  admin cannot record attendance -> 403
+PASS  professor cannot record attendance for session of another professor -> 403
+PASS  student not in session group (Feign student-service) -> 400
+PASS  unknown session (Feign academic-service) -> 404
+PASS  unknown student (Feign student-service) -> 404
+PASS  invalid attendance status -> 400
+PASS  professor records PRESENT -> 201
+PASS  attendance 1 snapshot ids
+PASS  recordedBy is professorId
+PASS  duplicate attendance (student+session) -> 409
+PASS  professor records ABSENT -> 201
+PASS  new ABSENT record id is 13
+PASS  professor records LATE -> 201
+PASS  new LATE record id is 14
+PASS  ABSENT triggers ABSENCE_RECORDED notification for student (asynchronous, via RabbitMQ)
+PASS  absence notification persisted with its RabbitMQ eventId (idempotency key)
+PASS  student unread count increases after absence
+PASS  ABSENT above threshold triggers ABSENCE_THRESHOLD_EXCEEDED admin notification (via RabbitMQ)
+PASS  admin alert uses the same eventId base with :ADMIN suffix
+PASS  admin unread count increases after threshold alert
+PASS  attendance.created message was published to RabbitMQ and acknowledged by the notification consumer
+PASS  duplicate attendance.created events are routed by RabbitMQ
+PASS  redelivered event is idempotent: exactly one student notification for the eventId
+PASS  redelivered event is idempotent: exactly one admin notification for the eventId
+PASS  redelivered event creates no extra notifications at all
+PASS  student 2 stats: absenceRate
+PASS  student 2 stats: atRisk
+PASS  student 2 stats: totalSessions
+PASS  at-risk list initially contains students 2 and 5
+PASS  professor cannot access at-risk endpoint -> 403
+PASS  student reads own attendance history -> 200
+PASS  alice has 4 attendance records
+PASS  student reads another student attendance -> 403
+PASS  student reads attendance of another student -> 403
+PASS  student reads own attendance record -> 200
+PASS  professor cannot read record of session of another professor -> 403
+PASS  professor reads record of own session -> 200
+PASS  student cannot modify own attendance status -> 403
+PASS  professor cannot modify attendance of another professor -> 403
+PASS  professor updates own attendance record -> 200
+PASS  attendance 14 status updated to PRESENT
+PASS  student cannot list all attendance -> 403
+PASS  admin lists 14 attendance records
+PASS  session 5 has 3 attendance records
+PASS  attendance by course (subject 1) has 9 records
+PASS  attendance by group 2 has 2 records
+
+=== Justification service (upload, decisions, Feign -> attendance) ===
+PASS  student cannot justify absence of another student -> 403
+PASS  unsupported file type -> 400
+PASS  cannot justify a PRESENT attendance -> 400
+PASS  student submits PDF justification -> 201
+PASS  justification 3 is PENDING
+PASS  justification 3 linked to attendance 13 and student 2
+PASS  justification response exposes file metadata
+PASS  duplicate PENDING justification for same attendance -> 409
+PASS  justification for unknown attendance -> 404
+PASS  professor cannot submit justification -> 403
+PASS  student cannot list all justifications -> 403
+PASS  student cannot read justification of another student -> 403
+PASS  student cannot download file of another student -> 403
+PASS  professor cannot read justifications -> 403
+PASS  lea lists her own justifications (seeded id 2)
+PASS  lea cannot list justifications of another student -> 403
+PASS  student downloads own justification file -> 200 (image/png)
+PASS  lea reads history of her justification (SUBMITTED)
+PASS  admin filters PENDING justifications (ids 2 and 3)
+PASS  admin lists all justifications
+PASS  reject without reason -> 400 validation
+PASS  admin rejects justification -> 200
+PASS  justification 3 status REJECTED
+PASS  rejection reason stored
+PASS  reviewedBy is admin userId
+PASS  reviewedAt is set
+PASS  rejected justification leaves attendance ABSENT
+PASS  rejection sends JUSTIFICATION_REJECTED notification with reason (via RabbitMQ)
+PASS  rejection notification stored the justification.decided eventId
+PASS  student unread count increases after rejection
+PASS  history of justification 3 has SUBMITTED then REJECTED
+PASS  approve already processed justification -> 409
+PASS  student can resubmit after rejection -> 201
+PASS  resubmitted justification id is 4 (PENDING)
+PASS  professor cannot approve justification -> 403
+PASS  admin approves seeded justification 2 -> 200
+PASS  justification 2 status APPROVED
+PASS  attendance 8 marked EXCUSED via Feign
+PASS  attendance 8 linked to justification 2
+PASS  approval sends JUSTIFICATION_APPROVED notification to student (via RabbitMQ)
+PASS  student unread count increases after approval
+PASS  approving again -> 409
+PASS  cannot justify an EXCUSED attendance -> 400
+PASS  admin approves justification 4 -> 200
+PASS  attendance 13 marked EXCUSED after approval
+PASS  approval of justification 4 sends JUSTIFICATION_APPROVED notification to student
+PASS  history of justification 4 has SUBMITTED then APPROVED
+PASS  admin downloads seeded PDF justification
+PASS  history of seeded justification 1 (SUBMITTED, APPROVED)
+PASS  unknown justification -> 404
+
+=== Notifications (read, access control) ===
+PASS  admin marks notification as read -> 200
+PASS  notification read flag
+PASS  notification readAt set
+PASS  marking read is idempotent
+PASS  student cannot read admin notification -> 403
+PASS  student marks own notification read -> 200
+PASS  read flag persisted on student notification
+PASS  student cannot create notification -> 403
+PASS  STUDENT notification without studentId -> 400
+PASS  invalid notification type -> 400
+PASS  lea has at least 2 unread notifications
+PASS  mark all read -> unreadCount 0
+PASS  lea unread count is 0 after read-all
+
+=== Attendance statistics ===
+PASS  global summary counts (total 14, P7 L1 A3 E3)
+PASS  global summary rates (57.14 / 21.43 / 21.43, threshold 25)
+PASS  professor can read stats summary -> 200
+PASS  student cannot read stats summary -> 403
+PASS  alice stats: total 4, P3 E1, presence 75, unjustified absence 0, justified 25, not at risk (EXCUSED excluded)
+PASS  alice stats on period 12-15..12-21: total 3, P2 E1
+PASS  stats with from > to -> 400
+PASS  student 2 stats after approvals: A3 E1, absenceRate 75, atRisk true
+PASS  at-risk list now only student 2 (student 5 justified)
+PASS  by-group: group 1 has 12 records (absenceRate 25.0) and group 2 has 2 records (absenceRate 0.0)
+PASS  by-subject: 3 subjects with expected counts
+PASS  by-student: 5 students, at-risk first (student 2)
+PASS  by-group on 2026-12-15 only: group 2 with 2 records
+
+=== Report service (aggregation through Feign) ===
+PASS  report summary: total 14, atRiskCount 1 (student 2 Yassine), 2 groups, 3 subjects
+PASS  report summary group 1 enriched (name L2-INFO-A, className L2 Informatique, studentCount 3, total 12)
+PASS  report summary subject 1 enriched (code SPRING, name, total 9)
+PASS  report summary filtered 12-20..12-31: total 3, P2 E1, atRiskCount 0
+PASS  report summary from > to -> 400
+PASS  student report alice: identity + stats + 4 attendances
+PASS  report for unknown student -> 404
+PASS  group report: L2-INFO-A, L2 Informatique, 3 students, stats total 12
+PASS  group report student 2 line: atRisk true, absenceRate 75
+PASS  group report student 1 line: absenceRate 0, excused 1
+PASS  report for unknown group -> 404
+PASS  subjects report: 3 enriched subjects
+PASS  top absences limit 2: subject 1 (2 absences) then subject 3 (1 absence)
+PASS  top absences limit 0 -> 400
+PASS  top absences default limit 3 returns 3 subjects
+PASS  period report without params -> 400
+PASS  period report generated and persisted (reportId 1, total 14)
+PASS  report history lists persisted report
+PASS  persisted report content retrievable with summary total 14
+PASS  unknown report history -> 404
+PASS  professor cannot access reports -> 403
+PASS  student cannot access reports -> 403
+
+===== RESULT: 252 passed, 0 failed =====

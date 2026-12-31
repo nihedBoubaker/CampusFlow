@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 5s
+        capacity: 1000
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowed-origin-patterns: "*"
+                allowed-methods: "*"
+                allowed-headers: "*"
+          routes:
+            - id: auth-service
+              uri: lb://auth-service
+              predicates:
+                - Path=/api/auth/**
+            - id: student-service
+              uri: lb://student-service
+              predicates:
+                - Path=/api/students/**
+            - id: professor-service
+              uri: lb://professor-service
+              predicates:
+                - Path=/api/professors/**
+            - id: academic-service
+              uri: lb://academic-service
+              predicates:
+                - Path=/api/departments/**,/api/classes/**,/api/groups/**,/api/subjects/**,/api/sessions/**
+            - id: attendance-service
+              uri: lb://attendance-service
+              predicates:
+                - Path=/api/attendance/**
+            - id: justification-service
+              uri: lb://justification-service
+              predicates:
+                - Path=/api/justifications/**
+            - id: notification-service
+              uri: lb://notification-service
+              predicates:
+                - Path=/api/notifications/**
+            - id: report-service
+              uri: lb://report-service
+              predicates:
+                - Path=/api/reports/**

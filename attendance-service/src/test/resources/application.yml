@@ -1,0 +1,51 @@
+spring:
+  http:
+    converters:
+      preferred-json-mapper: jackson2
+  application:
+    name: attendance-service
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: false
+  main:
+    allow-bean-definition-overriding: true
+  datasource:
+    url: jdbc:h2:mem:campusflow_attendance_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;NON_KEYWORDS=DATE,VALUE,KEY,USER,YEAR,MONTH,DAY
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  jackson2:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+  rabbitmq:
+    listener:
+      simple:
+        auto-startup: false
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+logging:
+  level:
+    root: WARN
+    com.campusflow: INFO
+campusflow:
+  security:
+    jwt:
+      secret:
+      expiration-ms: 86400000
+  attendance:
+    absence-threshold-percent: 25
